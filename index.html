@@ -4,7 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台北市北投區立農街一段33號 4F｜外掛電梯 3D 評估與補助模擬</title>
+  <title>臺北市北投區立農街一段33號｜外掛電梯 3D 評估與補助模擬</title>
+  <meta name="description" content="臺北市北投區立農街一段33號（5層無電梯公寓）增設8人座無障礙外掛電梯 3D 模擬、各樓層分攤試算、臺北市政府補助評估與完整推動計畫書。" />
+  <meta property="og:title" content="立農街一段33號｜外掛電梯 3D 評估與補助模擬" />
+  <meta property="og:description" content="一鍵查詢各樓層預估自籌款、月維護費、保守淨效益與同意不參與試算，含臺北市都更補助與完整計畫書。" />
+  <meta property="og:type" content="website" />
   <style>
     :root {
       --bg: #e6eef7;
@@ -838,6 +842,219 @@
       border-top-color: #0284c7;
     }
 
+    /* Quick Floor Selector Card ("我是幾樓？") */
+    .quick-floor-card {
+      position: absolute;
+      top: 96px;
+      left: 16px;
+      z-index: 21;
+      width: 332px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.13);
+      pointer-events: auto;
+    }
+
+    .qf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qf-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qf-toggle-btn {
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--panel-border);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .quick-floor-card.collapsed .qf-body {
+      display: none;
+    }
+
+    .qf-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .qf-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: rgba(241, 245, 249, 0.85);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .qf-btn:hover {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .qf-btn.active {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    }
+
+    .qf-plan-tag {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+      background: rgba(2, 132, 199, 0.09);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+
+    .qf-plan-tag.warn {
+      color: #b45309;
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .qf-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .qf-m {
+      background: rgba(241, 245, 249, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 9px;
+      padding: 6px 7px;
+    }
+
+    .qf-m .k {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .qf-m .v {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .qf-m .s {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .qf-note {
+      margin-top: 7px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .qf-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .qf-act-btn {
+      padding: 5px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: #fff;
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+
+    .qf-act-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .b1-seg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .plan-radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--panel-border);
+      cursor: pointer;
+      font-size: 11.5px;
+      line-height: 1.45;
+      transition: all 0.15s ease;
+    }
+
+    .plan-radio-card.active {
+      border-color: var(--accent);
+      background: rgba(240, 249, 255, 0.96);
+    }
+
+    .plan-radio-card.danger.active {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .plan-radio-card input {
+      margin-top: 2px;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .result-hero.warn-mode {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(220, 38, 38, 0.08));
+      border-color: rgba(217, 119, 6, 0.42);
+    }
+
+    .result-hero .plan-subnote {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
     /* Fallback Error Banner */
     #cdn-fallback {
       display: none;
@@ -1465,11 +1682,13 @@
       #canvas-wrap,
       #labels-layer,
       .top-badge,
+      .quick-floor-card,
       .bottom-bar,
       .hud-panel,
       .panel-toggle-btn,
       .prop-topbar,
       .faq-toolbar,
+      #cdn-fallback,
       .no-print {
         display: none !important;
       }
@@ -1539,6 +1758,13 @@
         max-width: calc(100vw - 32px);
       }
 
+      .quick-floor-card {
+        top: 104px;
+        left: 16px;
+        width: calc(100vw - 32px);
+        max-width: 380px;
+      }
+
       .hud-panel {
         width: calc(100vw - 32px);
         top: auto;
@@ -1577,6 +1803,49 @@
         電梯設於法定空地、出入口緊貼窗戶且不阻擋正門樓梯進出
       </div>
     </div>
+
+    <!-- Quick Floor Entry Card ("我是幾樓？") -->
+    <section class="quick-floor-card" id="quick-floor-card" aria-label="我是幾樓快速試算">
+      <div class="qf-head">
+        <div class="qf-title">👋 我是幾樓？一鍵看本戶試算</div>
+        <button type="button" class="qf-toggle-btn" id="btn-toggle-quick" aria-expanded="true">收合</button>
+      </div>
+      <div class="qf-body">
+        <div class="qf-row" id="qf-floor-btns">
+          <button type="button" class="qf-btn" data-qf="1">1F</button>
+          <button type="button" class="qf-btn" data-qf="2">2F</button>
+          <button type="button" class="qf-btn" data-qf="3">3F</button>
+          <button type="button" class="qf-btn active" data-qf="4">4F</button>
+          <button type="button" class="qf-btn" data-qf="5">5F</button>
+        </div>
+        <div class="qf-plan-tag warn" id="qf-plan-tag">基準：主體 600 萬・方案 C（50%・尚未確認加碼）</div>
+        <div class="qf-metrics">
+          <div class="qf-m">
+            <div class="k">本戶預估自籌</div>
+            <div class="v" id="qf-self-val">90.0 萬</div>
+            <div class="s" id="qf-self-sub">A 36萬 / 無補助 180萬</div>
+          </div>
+          <div class="qf-m">
+            <div class="k">預估月維護費</div>
+            <div class="v" id="qf-maint-val">1,625–2,125</div>
+            <div class="s" id="qf-maint-sub">元/月（4 戶均分）</div>
+          </div>
+          <div class="qf-m">
+            <div class="k">保守淨效益</div>
+            <div class="v" id="qf-net-val">+164.5 萬</div>
+            <div class="s" id="qf-net-sub">增值下限扣10年費</div>
+          </div>
+        </div>
+        <div class="qf-note" id="qf-note">
+          4F 屬高樓層明顯受惠戶；不參與可免出錢但磁扣管制，日後補加入為 1.2 倍起（每年 +3%）。
+        </div>
+        <div class="qf-actions">
+          <button type="button" class="qf-act-btn primary" id="qf-btn-3d">🛗 3D 呼叫此層</button>
+          <button type="button" class="qf-act-btn" id="qf-btn-calc">🧮 調整試算</button>
+          <button type="button" class="qf-act-btn" id="qf-btn-prop">📄 看計畫書</button>
+        </div>
+      </div>
+    </section>
 
     <div class="bottom-bar">
       <div class="cam-group" id="cam-presets">
@@ -1777,10 +2046,35 @@
         <!-- TAB 3: Taipei Subsidy Calculator -->
         <div class="tab-pane" id="tab-subsidy">
           <div class="section-card">
-            <div class="section-title"><span>8人座無障礙工程總經費</span></div>
+            <div class="section-title"><span>1 樓（含 B1）參與方案（與 3D 連動）</span></div>
+            <div class="b1-seg-grid" id="b1-plan-btns">
+              <button type="button" class="seg-btn active" data-b1-plan="off">1 樓不加入<br><span
+                  style="font-size:10px;opacity:0.8;">僅 1F地面–5F</span></button>
+              <button type="button" class="seg-btn" data-b1-plan="modelA">1F+B1 模型 A<br><span
+                  style="font-size:10px;opacity:0.8;">增量+10%基礎</span></button>
+              <button type="button" class="seg-btn" data-b1-plan="modelB">1F+B1 模型 B<br><span
+                  style="font-size:10px;opacity:0.8;">僅實付B1增量</span></button>
+            </div>
+            <div id="b1-extra-wrap"
+              style="display:none;margin-top:9px;padding-top:8px;border-top:1px dashed rgba(15,23,42,0.14);">
+              <div class="slider-wrap">
+                <div class="slider-head">
+                  <span>B1 下挖＋1F 室內開口增量</span>
+                  <strong id="b1-extra-text" style="color:var(--amber);">+120 萬元</strong>
+                </div>
+                <input type="range" id="b1-extra-slider" min="100" max="150" step="10" value="120" />
+                <div id="b1-total-summary" style="font-size:11px;color:var(--muted);">
+                  總工程費：主體 600 + B1 增量 120 = <b>720 萬元</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>8人座無障礙主體工程經費</span></div>
             <div class="slider-wrap">
               <div class="slider-head">
-                <span>5層外掛電梯預估總造價</span>
+                <span>5層外掛電梯主體造價</span>
                 <strong id="cost-val-text">600 萬元</strong>
               </div>
               <input type="range" id="cost-slider" min="500" max="800" step="10" value="600" />
@@ -1790,28 +2084,37 @@
             </div>
           </div>
 
-          <div class="section-card" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="section-title" style="margin-bottom:2px;"><span>本棟符合加碼條件勾選</span></div>
-            <label class="check-card">
-              <input type="checkbox" id="chk-care" />
-              <span><strong>方案 A｜特定加碼對象（80% / 上限 480 萬）：</strong><br />1F–5F 設籍住戶至少 1 人符合：≥65 歲長者、≤3 歲幼兒、中低收入戶、長照 2
+          <div class="section-card" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="section-title" style="margin-bottom:2px;"><span>政府補助方案選擇（預設採保守基準 C）</span></div>
+            <label class="plan-radio-card active" data-plan-card="C">
+              <input type="radio" name="sub-plan" value="C" checked />
+              <span><strong>方案 C｜一般基本補助（50% / 上限 300 萬）</strong><br />未確認加碼資格或未配合拆遮雨棚時之保守基準。</span>
+            </label>
+            <label class="plan-radio-card" data-plan-card="A">
+              <input type="radio" name="sub-plan" value="A" />
+              <span><strong>方案 A｜特定對象加碼（80% / 上限 480 萬）</strong><br />1F–5F 設籍住戶至少 1 人符合：≥65 歲長者、≤3 歲幼兒、中低收、長照 2
                 級以上或行動不便身障者。</span>
             </label>
-            <label class="check-card">
-              <input type="checkbox" id="chk-beautify" checked />
-              <span><strong>方案 B｜拆法定空地遮雨棚美化（60% / 上限 300 萬）：</strong><br />配合拆除左側車位上方既存綠色遮雨棚並修繕美化。</span>
+            <label class="plan-radio-card" data-plan-card="B">
+              <input type="radio" name="sub-plan" value="B" />
+              <span><strong>方案 B｜拆法定空地遮雨棚美化（60% / 上限 300 萬）</strong><br />配合拆除左側車位上方既存綠色遮雨棚並修繕美化。</span>
+            </label>
+            <label class="plan-radio-card danger" data-plan-card="none">
+              <input type="radio" name="sub-plan" value="none" />
+              <span><strong>無補助｜最壞情境試算（0%・全額自籌）</strong><br />若年度補助預算用罄或申請未過時，各戶最大自籌壓力試算。</span>
             </label>
           </div>
 
-          <div class="result-hero">
-            <div class="plan-name" id="sub-plan-label">適用：方案 B｜拆遮雨棚美化（60%・上限 300 萬）</div>
+          <div class="result-hero warn-mode" id="sub-result-hero">
+            <div class="plan-name" id="sub-plan-label">適用：方案 C｜一般基本補助（50%・上限 300 萬）</div>
+            <div class="plan-subnote" id="sub-plan-subnote">⚠️ 尚未確認加碼資格，目前採一般基準保守試算</div>
             <div class="result-grid">
               <div class="metric-box">
                 <div class="lbl">預估北市府補助</div>
                 <div class="val green" id="sub-amount-text">300.0 萬</div>
               </div>
               <div class="metric-box">
-                <div class="lbl">全棟自籌總額</div>
+                <div class="lbl" id="self-amount-label">全棟自籌總額</div>
                 <div class="val sky" id="self-amount-text">300.0 萬</div>
               </div>
             </div>
@@ -1833,9 +2136,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr id="row-1f">
                   <td>1 樓（含B1）</td>
-                  <td><span class="part-static">預設不參與</span></td>
+                  <td><span class="part-static" id="status-1f">預設不參與</span></td>
                   <td id="w-1f">0%</td>
                   <td id="split-1f">0.0 萬</td>
                 </tr>
@@ -1871,9 +2174,16 @@
             </table>
             <div id="optout-summary-box" class="optout-box hint">
               <div id="optout-summary-head"></div>
-              <div id="optout-repair-wrap" class="repair-input-row" style="display:none;">
-                <label for="major-repair-input" style="font-size:11px;font-weight:700;">模擬期間大修總額（選填，萬元）</label>
-                <input type="number" id="major-repair-input" min="0" max="500" step="5" value="0" />
+              <div id="optout-params-wrap" style="display:none;">
+                <div class="repair-input-row">
+                  <label for="optout-years-input" style="font-size:11px;font-weight:700;">補加入經過年數 <span
+                      id="optout-mult-badge" style="color:var(--amber);">(1.35 倍)</span></label>
+                  <input type="number" id="optout-years-input" min="0" max="25" step="1" value="5" />
+                </div>
+                <div class="repair-input-row">
+                  <label for="major-repair-input" style="font-size:11px;font-weight:700;">模擬期間大修總額（選填，萬元）</label>
+                  <input type="number" id="major-repair-input" min="0" max="500" step="5" value="0" />
+                </div>
               </div>
               <div id="optout-buyin-details"></div>
             </div>
@@ -1882,8 +2192,7 @@
               📄 開啟完整計畫書（含房價、路線圖與 FAQ）
             </button>
             <a class="proposal-cta-btn feedback-cta-btn" href="https://forms.gle/8otjxSytVsKHKkT99" target="_blank"
-              rel="noopener noreferrer"
-              style="width:100%;justify-content:center;margin-top:8px;padding:8px;">
+              rel="noopener noreferrer" style="width:100%;justify-content:center;margin-top:8px;padding:8px;">
               📝 填寫住戶意見調查（Google 表單）
             </a>
           </div>
@@ -1898,6 +2207,7 @@
       <nav class="prop-nav">
         <a href="#sec-overview">1. 基本現況</a>
         <a href="#sec-subsidy">2. 法規補助</a>
+        <a href="#sec-1f-care">1F 權益保障</a>
         <a href="#sec-value">3. 優勢與房價</a>
         <a href="#sec-budget">4. 預算分攤</a>
         <a href="#sec-optout">同意不參與</a>
@@ -1917,8 +2227,8 @@
     <div class="prop-container">
       <div class="prop-hero">
         <h2>台北市北投區立農街一段 33 號｜增設外掛電梯評估與推動計畫書</h2>
-        <p>本計畫書彙整地籍與都市計畫查核結果、臺北市政府增設電梯法規與補助條件、8 人座無障礙外掛電梯造價與樓層分攤試算（以 1 樓不加入為基準；若 1 樓與 B1
-          地下室加入則須另外計算），以及推動執行路線圖，供全棟住戶溝通及建築師諮詢使用。</p>
+        <p>本計畫書彙整地籍與都市計畫查核結果、臺北市政府增設電梯法規與補助條件、8 人座無障礙外掛電梯造價與樓層分攤試算（以 1 樓不加入為基準，含「無補助（0%）」最壞情境試算與「同意但不參與」最低參與戶數、1.2
+          倍起跳並按年加權補加入規則；若 1 樓與 B1 地下室加入則須另外計算），以及推動執行路線圖，供全棟住戶溝通及建築師諮詢使用。</p>
       </div>
 
       <!-- Section 1 -->
@@ -1936,7 +2246,10 @@
             </tr>
             <tr>
               <th>土地面積與權屬</th>
-              <td><b>227.00 ㎡</b>（約 <b>68.67 坪</b>）／ 私有 100% ／ <b>第三種住宅區</b>（建蔽率 45%、容積率 225%）</td>
+              <td><b>227.00 ㎡</b>（約 <b>68.67 坪</b>；使照登載 <code>226.96 ㎡</code>，差 0.04 ㎡）／ 私有 100% ／
+                <b>第三種住宅區</b>（依《臺北市土地使用分區管制自治條例》（原 77 年規則）第 10 條，基本建蔽率 45%、容積率 225%，因容積無法滿足得放寬至 <b>50%</b>；本棟原使照
+                <b>47.81%</b> 完全合法，本案電梯依第 55 條免計建築面積）
+              </td>
             </tr>
             <tr>
               <th>建築坐落範圍</th>
@@ -1948,7 +2261,17 @@
             </tr>
             <tr>
               <th>建物規格與建號</th>
-              <td>5 層鋼筋混凝土造無電梯集合住宅（含 B1 地下室）；建號 <code>51745–51749</code>（1F–5F）＋ <code>51750</code>（共有部分）</td>
+              <td>5 層鋼筋混凝土造無電梯集合住宅（含 B1 地下室）；建號 <code>51745–51749</code>（1F–5F）＋ <code>51750</code>（共有部分）；使照高度
+                <code>15.30 m</code>、法定空地 <code>118.46 ㎡</code>（<code>35.83 坪</code>）、未登載法定停車空間；原核准屋突
+                <code>20.10 ㎡</code>（依建技規則第 1 條第 9 款第 1 目「未達 <code>25 ㎡</code> 得建築 <code>25 ㎡</code>」完全合法，增設機房依第 55
+                條不計入屋突總和）
+              </td>
+            </tr>
+            <tr>
+              <th>各戶土地持分核對</th>
+              <td><b>2F <code>170/1000</code>（17%）、3F <code>170/1000</code>（17%）、4F
+                  <code>160/1000</code>（16%）</b>，三戶合計剛好 <b><code>500/1000</code>（50.0%）</b>；<b>1F 與 5F 合佔剩餘
+                  <code>500/1000</code>（50%）</b>（推估約 1F 34%、5F 16%，待階段一補領謄本確認）</td>
             </tr>
             <tr>
               <th>前院與地下室權屬現況</th>
@@ -2004,7 +2327,12 @@
         <ul>
           <li><b>免計容積率與建蔽率</b>：民國 102 年 1 月 1 日前申請建照之 5 層以下建物，機道 <b>≤ 6 ㎡</b>（本案 8 人座僅 <b>4.62 ㎡</b>）、連同機間 <b>≤ 12 ㎡</b>
             不計入建築與樓地板面積。</li>
-          <li><b>不受鄰棟間隔與前後院退縮限制</b>，頂樓電梯機房不計入屋突水平投影面積之和，且申請<b>佔用前院法定停車位免繳車位代金</b>（以雜項執照辦理）。</li>
+          <li><b>不受鄰棟間隔與前後院退縮限制</b>；依建技規則第 1 條第 9 款第 1 目「未達 <code>25 ㎡</code> 得建築 <code>25 ㎡</code>」，本棟原核准屋突
+            <code>20.10 ㎡ ≤ 25 ㎡</code> 原即合法，再依第 55 條第 2 項，增設頂樓機房<b>不計入屋突水平投影面積之和</b>（有昇降機通達高度放寬至 9 m），不影響申請。
+          </li>
+          <li><b>無法定停車位代金議題</b>：依 <code>79 使字 0042 號</code>
+            使照存根，本棟原本即<b>未登載法定停車空間</b>，前院空地屬全體共有法定空地（<code>118.46 ㎡</code>）、現況停車屬約定使用，原即不涉停車位變更或代金問題（另依使照附註併檢討法定空地綠化要點，以雜項執照辦理）。
+          </li>
         </ul>
         <h4>2. 臺北市都更處補助資格檢核（整維套餐 B／電梯加碼辦）</h4>
         <table class="prop-table">
@@ -2065,6 +2393,30 @@
         </div>
       </section>
 
+      <!-- Section 2.1: 1F Protection & Negotiation (Pre-positioned) -->
+      <section class="prop-sec" id="sec-1f-care">
+        <h3>二之一、1 樓住戶權益保障與補償方案</h3>
+        <h4>對 1 樓住戶之五大明確承諾</h4>
+        <div class="prop-cards-grid">
+          <div class="prop-mini-card">
+            <div class="k">1. 預設零出資・零月費（0%）</div>
+            <div class="v">1 樓無須分攤任何建造自籌款，完工後亦免繳每月常態保養費、電費與大修準備金。</div>
+          </div>
+          <div class="prop-mini-card">
+            <div class="k">2. 正式承諾保留 1 樓右側車位</div>
+            <div class="v">電梯設於左側原 5 樓車位處，<b>右側 1 樓現停放車位完整保留給 1 樓繼續停放</b>，不推動改制為收費月租制，也不變動現況使用。</div>
+          </div>
+          <div class="prop-mini-card">
+            <div class="k">3. 保留大門與 B1 外部階梯</div>
+            <div class="v">中央 1 樓大門、左側公用樓梯與<b>右側通往獨立產權 B1 之外部階梯</b>全程暢通無阻。</div>
+          </div>
+          <div class="prop-mini-card">
+            <div class="k">4. 前院與 1 樓門面順勢美化</div>
+            <div class="v">由參與戶統包預算吸收，一併整理剩餘前院地坪、1 樓外牆凌亂管線與防水收邊，並保留 1F 選配連通 B1 之彈性（階段三前定案）。</div>
+          </div>
+        </div>
+      </section>
+
       <!-- Section 3 -->
       <section class="prop-sec" id="sec-value">
         <h3>三、增建電梯五大優勢與各樓層房價漲幅預估</h3>
@@ -2074,8 +2426,9 @@
             <div class="v">8 人座 150×150cm 車廂可推進輪椅與嬰兒車，免除爬梯膝蓋負擔，實現在地安老。</div>
           </div>
           <div class="prop-mini-card">
-            <div class="k">2. 升等低公設電梯華廈</div>
-            <div class="v">保留公寓高得房率（無新大樓 33% 高公設），完工可申請增建部分產權登記。</div>
+            <div class="k">2. 「低公設電梯華廈」使用體驗</div>
+            <div class="v">
+              依內政部《建物所有權第一次登記法令補充規定》，「雜項執照不得辦理建物所有權第一次登記」；完工領得雜項使用執照及昇降許可證即屬合法設施，<b>不增加權狀公設面積、保有傳統公寓高得房率</b>。</div>
           </div>
           <div class="prop-mini-card">
             <div class="k">3. 買盤倍增・流動性翻轉</div>
@@ -2155,7 +2508,8 @@
           <tbody>
             <tr>
               <td><b>自籌款</b></td>
-              <td>基準 600 萬：方案 A 約 12～48 萬／戶；方案 B、C 約 30～120 萬／戶（2F–5F，1 樓不加入）</td>
+              <td>基準 600 萬（1F 不加入）：方案 A 約 12～48 萬／戶；方案 B、C 約 30～120 萬／戶；<b>無補助（最壞情境，0%）約 60～240 萬／戶</b>；另建議預留總價 10%–15%
+                預備金</td>
             </tr>
             <tr>
               <td><b>現金周轉</b></td>
@@ -2171,7 +2525,7 @@
             </tr>
             <tr>
               <td><b>前提條件</b></td>
-              <td>補助須經核准；方案 A 須有合乎資格之設籍成員（須如實申報，不得虛偽遷籍）</td>
+              <td>補助須經核准（建議規約約定未取得核准函前不發包開工）；方案 A 須有合乎資格之設籍成員（須如實申報，不得虛偽遷籍）</td>
             </tr>
           </tbody>
         </table>
@@ -2183,57 +2537,58 @@
           <thead>
             <tr>
               <th>樓層</th>
-              <th>自籌款<br />方案 A／方案 B、C</th>
+              <th>自籌款<br />方案 A／方案 B、C／無補助 (0%)</th>
               <th>預估增值（原區間）</th>
               <th>保守情境增值<br />（下限）</th>
-              <th>保守情境淨效益（扣 10 年保養費）<br />方案 A／方案 B、C</th>
+              <th>保守情境淨效益（扣 10 年保養費）<br />方案 A／方案 B、C／無補助 (0%)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><b>1 樓</b></td>
-              <td>0／0（無自籌款, 無保養費）</td>
+              <td>0／0／0（無自籌款, 無保養費）</td>
               <td>+40 ～ +120 萬</td>
               <td>+40 萬</td>
-              <td>+40 ～ +120 萬</td>
+              <td>+40 ～ +120 萬（外溢效益）</td>
             </tr>
             <tr>
               <td><b>2 樓</b></td>
-              <td>12 萬／30 萬</td>
+              <td>12 萬／30 萬／60 萬</td>
               <td>+120 ～ +240 萬</td>
               <td>+120 萬</td>
-              <td><b>+82.5 萬／+64.5 萬</b></td>
+              <td><b>+82.5 萬／+64.5 萬／+34.5 萬</b></td>
             </tr>
             <tr>
               <td><b>3 樓</b></td>
-              <td>24 萬／60 萬</td>
+              <td>24 萬／60 萬／120 萬</td>
               <td>+200 ～ +320 萬</td>
               <td>+200 萬</td>
-              <td><b>+150.5 萬／+114.5 萬</b></td>
+              <td><b>+150.5 萬／+114.5 萬／+54.5 萬</b></td>
             </tr>
             <tr>
               <td><b>4 樓</b></td>
-              <td>36 萬／90 萬</td>
+              <td>36 萬／90 萬／180 萬</td>
               <td>+280 ～ +440 萬</td>
               <td>+280 萬</td>
-              <td><b>+218.5 萬／+164.5 萬</b></td>
+              <td><b>+218.5 萬／+164.5 萬／+74.5 萬</b></td>
             </tr>
             <tr>
               <td><b>5 樓</b></td>
-              <td>48 萬／120 萬</td>
+              <td>48 萬／120 萬／240 萬</td>
               <td>+360 ～ +600 萬</td>
               <td>+360 萬</td>
-              <td><b>+286.5 萬／+214.5 萬</b></td>
+              <td><b>+286.5 萬／+214.5 萬／+94.5 萬</b></td>
             </tr>
           </tbody>
         </table>
         <ul style="font-size:12.5px;line-height:1.7;margin:8px 0 6px 18px;">
-          <li><b>補助比例是最大變數</b>：同一樓層在方案 A 與方案 B、C 的淨效益差距很大，因此階段一盤點加碼資格（80%／上限 480 萬）是整個案子最關鍵的一步。</li>
-          <li><b>保守情境下（取增值下限並扣 10 年保養費），各樓層不論適用方案 A 或 B、C，預估淨效益皆為正值</b>；樓層越高，效益越明顯。</li>
+          <li><b>補助比例是最大變數</b>：同一樓層在方案 A、方案 B/C 與無補助的淨效益差距極大，因此階段一盤點加碼資格（80%／上限 480 萬）是整個案子最關鍵的一步。</li>
+          <li><b>最壞情境（無補助 0%）安全閥</b>：即使無補助，保守淨效益仍為正值，但 5F 自籌達 <b>240 萬</b>（含 10% 預備金 264
+            萬）。強烈建議於區權會約定<b>「未取得市府補助核准函前不發包開工」</b>作為財務安全閥。</li>
           <li><b>實際價值不只在價差</b>：長輩與推嬰兒車、搬運重物的實際便利，以及公寓升級為電梯住宅後的流動性，都不在上表的價差內。</li>
           <li><b>自住不賣的住戶</b>：上表增值屬帳面估值，變現須出售、增貸或以房養老。自住價值可參考 FAQ Q13。</li>
-          <li><b>暫無預算或目前不需搭電梯的住戶</b>：可選擇第四章之<b>「同意但不參與（不出資）」</b>彈性方案，免出錢、免月保養費但不使用電梯，未來售屋時仍可享有電梯帶來的房價漲幅（由買方負擔 1.2
-            倍分攤額開通使用）。</li>
+          <li><b>暫無預算或目前不需搭電梯的住戶</b>：可選擇第四章之<b>「同意但不參與（不出資）」</b>彈性方案，免出錢、免月保養費但不使用電梯，未來售屋時仍可享有電梯帶來的房價漲幅（由買方負擔 <b>1.2
+              倍起跳並按年加權</b>分攤額開通使用）。</li>
         </ul>
         <p style="font-size:11.5px;color:var(--muted);"><b>免責說明：</b>以上增值數字為依本棟 111
           年實價登錄與北投、石牌生活圈行情所做的情境推估，<b>不代表保證漲幅</b>；實際仍受景氣、屋況、裝潢與個案議價影響。補助金額以臺北市都市更新處核定為準。</p>
@@ -2292,6 +2647,15 @@
                   <td><b>90.0 萬</b></td>
                   <td><b>120.0 萬</b></td>
                 </tr>
+                <tr style="background:rgba(220,38,38,0.05);">
+                  <td><b>無補助（0%・最壞情境）</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>600.0 萬</b></td>
+                  <td><b>60.0 萬</b></td>
+                  <td><b>120.0 萬</b></td>
+                  <td><b>180.0 萬</b></td>
+                  <td><b>240.0 萬</b></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -2335,6 +2699,15 @@
                   <td><b>55.0 萬</b></td>
                   <td><b>82.5 萬</b></td>
                   <td><b>110.0 萬</b></td>
+                </tr>
+                <tr style="background:rgba(220,38,38,0.05);">
+                  <td><b>無補助（0%・最壞情境）</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>550.0 萬</b></td>
+                  <td><b>55.0 萬</b></td>
+                  <td><b>110.0 萬</b></td>
+                  <td><b>165.0 萬</b></td>
+                  <td><b>220.0 萬</b></td>
                 </tr>
               </tbody>
             </table>
@@ -2380,10 +2753,21 @@
                   <td><b>120.0 萬</b></td>
                   <td><b>160.0 萬</b></td>
                 </tr>
+                <tr style="background:rgba(220,38,38,0.05);">
+                  <td><b>無補助（0%・最壞情境）</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>700.0 萬</b></td>
+                  <td><b>70.0 萬</b></td>
+                  <td><b>140.0 萬</b></td>
+                  <td><b>210.0 萬</b></td>
+                  <td><b>280.0 萬</b></td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:-2px;"><b>10% 工程預備金試算提醒：</b>實務建議另備總工程費 10%～15% 預備金（以基準
+          600 萬加計 10%＝60 萬為例，各戶預備額為 2F 6.0 萬／3F 12.0 萬／4F 18.0 萬／5F 24.0 萬），未動用則退還或轉入社區大修基金。</p>
 
         <h4>2. 情境對照：假設「1 樓 + 2 樓同意但不參與（不出資）」分攤試算（1、2 樓均不出資｜3 樓 22.2%、4 樓 33.3%、5 樓 44.4%）</h4>
         <p style="font-size:12.5px;color:var(--muted);">2 樓同意建造但不出錢（磁扣管制禁用電梯、免付月保養費），原 2 樓 10% 缺額由 3–5
@@ -2405,7 +2789,7 @@
                   <th>3 樓 (22.2%)</th>
                   <th>4 樓 (33.3%)</th>
                   <th>5 樓 (44.4%)</th>
-                  <th>2 樓日後 1.2 倍補繳<br /><span style="font-weight:500;font-size:11px;">（依比例退還 3–5 樓）</span></th>
+                  <th>2 樓日後補繳起跳額<br /><span style="font-weight:500;font-size:11px;">（1.2 倍起，每年 +3%）</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -2417,8 +2801,8 @@
                   <td><b>26.7 萬</b> <span style="font-size:11px;color:var(--amber);">(+2.7)</span></td>
                   <td><b>40.0 萬</b> <span style="font-size:11px;color:var(--amber);">(+4.0)</span></td>
                   <td><b>53.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+5.3)</span></td>
-                  <td><b>14.4 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 3.2 / 4F 4.8 / 5F 6.4
-                      萬</span></td>
+                  <td><b>14.4 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 3.2 / 4F 4.8 / 5F 6.4
+                      萬（每年 +3%）</span></td>
                 </tr>
                 <tr>
                   <td><b>方案 B（60%・上限 300 萬）</b></td>
@@ -2428,8 +2812,8 @@
                   <td><b>66.7 萬</b> <span style="font-size:11px;color:var(--amber);">(+6.7)</span></td>
                   <td><b>100.0 萬</b> <span style="font-size:11px;color:var(--amber);">(+10.0)</span></td>
                   <td><b>133.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+13.3)</span></td>
-                  <td><b>36.0 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 8.0 / 4F 12.0 / 5F 16.0
-                      萬</span></td>
+                  <td><b>36.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 8.0 / 4F 12.0 / 5F 16.0
+                      萬（每年 +3%）</span></td>
                 </tr>
                 <tr>
                   <td><b>方案 C（50%・上限 300 萬）</b></td>
@@ -2439,8 +2823,19 @@
                   <td><b>66.7 萬</b> <span style="font-size:11px;color:var(--amber);">(+6.7)</span></td>
                   <td><b>100.0 萬</b> <span style="font-size:11px;color:var(--amber);">(+10.0)</span></td>
                   <td><b>133.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+13.3)</span></td>
-                  <td><b>36.0 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 8.0 / 4F 12.0 / 5F 16.0
-                      萬</span></td>
+                  <td><b>36.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 8.0 / 4F 12.0 / 5F 16.0
+                      萬（每年 +3%）</span></td>
+                </tr>
+                <tr style="background:rgba(220,38,38,0.05);">
+                  <td><b>無補助（0%・最壞情境）</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>600.0 萬</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>133.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+13.3)</span></td>
+                  <td><b>200.0 萬</b> <span style="font-size:11px;color:var(--amber);">(+20.0)</span></td>
+                  <td><b>266.7 萬</b> <span style="font-size:11px;color:var(--amber);">(+26.7)</span></td>
+                  <td><b>72.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 16.0 / 4F 24.0 / 5F 32.0
+                      萬（每年 +3%）</span></td>
                 </tr>
               </tbody>
             </table>
@@ -2456,7 +2851,7 @@
                   <th>3 樓 (22.2%)</th>
                   <th>4 樓 (33.3%)</th>
                   <th>5 樓 (44.4%)</th>
-                  <th>2 樓日後 1.2 倍補繳<br /><span style="font-weight:500;font-size:11px;">（依比例退還 3–5 樓）</span></th>
+                  <th>2 樓日後補繳起跳額<br /><span style="font-weight:500;font-size:11px;">（1.2 倍起，每年 +3%）</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -2468,8 +2863,8 @@
                   <td><b>24.4 萬</b> <span style="font-size:11px;color:var(--amber);">(+2.4)</span></td>
                   <td><b>36.7 萬</b> <span style="font-size:11px;color:var(--amber);">(+3.7)</span></td>
                   <td><b>48.9 萬</b> <span style="font-size:11px;color:var(--amber);">(+4.9)</span></td>
-                  <td><b>13.2 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 2.9 / 4F 4.4 / 5F 5.9
-                      萬</span></td>
+                  <td><b>13.2 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 2.9 / 4F 4.4 / 5F 5.9
+                      萬（每年 +3%）</span></td>
                 </tr>
                 <tr>
                   <td><b>方案 B（60%・上限 300 萬）</b></td>
@@ -2479,8 +2874,8 @@
                   <td><b>55.6 萬</b> <span style="font-size:11px;color:var(--amber);">(+5.6)</span></td>
                   <td><b>83.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+8.3)</span></td>
                   <td><b>111.1 萬</b> <span style="font-size:11px;color:var(--amber);">(+11.1)</span></td>
-                  <td><b>30.0 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 6.7 / 4F 10.0 / 5F 13.3
-                      萬</span></td>
+                  <td><b>30.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 6.7 / 4F 10.0 / 5F 13.3
+                      萬（每年 +3%）</span></td>
                 </tr>
                 <tr>
                   <td><b>方案 C（50%・上限 300 萬）</b></td>
@@ -2490,8 +2885,19 @@
                   <td><b>61.1 萬</b> <span style="font-size:11px;color:var(--amber);">(+6.1)</span></td>
                   <td><b>91.7 萬</b> <span style="font-size:11px;color:var(--amber);">(+9.2)</span></td>
                   <td><b>122.2 萬</b> <span style="font-size:11px;color:var(--amber);">(+12.2)</span></td>
-                  <td><b>33.0 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 7.3 / 4F 11.0 / 5F 14.7
-                      萬</span></td>
+                  <td><b>33.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 7.3 / 4F 11.0 / 5F 14.7
+                      萬（每年 +3%）</span></td>
+                </tr>
+                <tr style="background:rgba(220,38,38,0.05);">
+                  <td><b>無補助（0%・最壞情境）</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>550.0 萬</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>122.2 萬</b> <span style="font-size:11px;color:var(--amber);">(+12.2)</span></td>
+                  <td><b>183.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+18.3)</span></td>
+                  <td><b>244.4 萬</b> <span style="font-size:11px;color:var(--amber);">(+24.4)</span></td>
+                  <td><b>66.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 14.7 / 4F 22.0 / 5F 29.3
+                      萬（每年 +3%）</span></td>
                 </tr>
               </tbody>
             </table>
@@ -2507,7 +2913,7 @@
                   <th>3 樓 (22.2%)</th>
                   <th>4 樓 (33.3%)</th>
                   <th>5 樓 (44.4%)</th>
-                  <th>2 樓日後 1.2 倍補繳<br /><span style="font-weight:500;font-size:11px;">（依比例退還 3–5 樓）</span></th>
+                  <th>2 樓日後補繳起跳額<br /><span style="font-weight:500;font-size:11px;">（1.2 倍起，每年 +3%）</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -2519,8 +2925,8 @@
                   <td><b>48.9 萬</b> <span style="font-size:11px;color:var(--amber);">(+4.9)</span></td>
                   <td><b>73.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+7.3)</span></td>
                   <td><b>97.8 萬</b> <span style="font-size:11px;color:var(--amber);">(+9.8)</span></td>
-                  <td><b>26.4 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 5.9 / 4F 8.8 / 5F 11.7
-                      萬</span></td>
+                  <td><b>26.4 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 5.9 / 4F 8.8 / 5F 11.7
+                      萬（每年 +3%）</span></td>
                 </tr>
                 <tr>
                   <td><b>方案 B（60%・上限 300 萬）</b></td>
@@ -2530,8 +2936,8 @@
                   <td><b>88.9 萬</b> <span style="font-size:11px;color:var(--amber);">(+8.9)</span></td>
                   <td><b>133.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+13.3)</span></td>
                   <td><b>177.8 萬</b> <span style="font-size:11px;color:var(--amber);">(+17.8)</span></td>
-                  <td><b>48.0 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 10.7 / 4F 16.0 / 5F 21.3
-                      萬</span></td>
+                  <td><b>48.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 10.7 / 4F 16.0 / 5F 21.3
+                      萬（每年 +3%）</span></td>
                 </tr>
                 <tr>
                   <td><b>方案 C（50%・上限 300 萬）</b></td>
@@ -2541,15 +2947,27 @@
                   <td><b>88.9 萬</b> <span style="font-size:11px;color:var(--amber);">(+8.9)</span></td>
                   <td><b>133.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+13.3)</span></td>
                   <td><b>177.8 萬</b> <span style="font-size:11px;color:var(--amber);">(+17.8)</span></td>
-                  <td><b>48.0 萬</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 10.7 / 4F 16.0 / 5F 21.3
-                      萬</span></td>
+                  <td><b>48.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 10.7 / 4F 16.0 / 5F 21.3
+                      萬（每年 +3%）</span></td>
+                </tr>
+                <tr style="background:rgba(220,38,38,0.05);">
+                  <td><b>無補助（0%・最壞情境）</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>700.0 萬</b></td>
+                  <td>0.0 萬</td>
+                  <td><b>155.6 萬</b> <span style="font-size:11px;color:var(--amber);">(+15.6)</span></td>
+                  <td><b>233.3 萬</b> <span style="font-size:11px;color:var(--amber);">(+23.3)</span></td>
+                  <td><b>311.1 萬</b> <span style="font-size:11px;color:var(--amber);">(+31.1)</span></td>
+                  <td><b>84.0 萬起</b><br /><span style="font-size:11px;color:var(--muted);">退 3F 18.7 / 4F 28.0 / 5F 37.3
+                      萬（每年 +3%）</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
         <p style="font-size:11.5px;color:var(--muted);margin-top:-2px;">註：2 樓不參與期間採 RFID 磁扣管制不使用電梯、免付月保養費（常態保養＋電費約
-          6,500–8,500 元/月由 3F–5F 共 3 戶均分，約 2,167–2,833 元/戶・月）；若日後反悔或買方開通，除上表 1.2 倍金額外，期間若有大修須另追回大修費並依比例退還 3F–5F。</p>
+          6,500–8,500 元/月由 3F–5F 共 3 戶均分，約 2,167–2,833 元/戶・月）；若日後反悔或買方開通，除上表 <b>1.2 倍起並按年加權（每年 +3%，上限 1.8
+            倍）</b>金額外，期間若有大修須另追回大修費並依比例退還 3F–5F。</p>
 
         <div class="callout-box" id="sec-1f" style="scroll-margin-top:84px;">
           <strong>【重要標註】如果 1 樓（含 1 樓室內與獨立產權地下室 B1）要加入本案，須「另外計算」：</strong><br />
@@ -2560,27 +2978,27 @@
           <button class="proposal-cta-btn" id="btn-jump-b1-3d">🧊 在 3D 模型中檢視「含 1F＋地下室（B1–5F）」剖視圖</button>
         </div>
 
-        <h4 id="sec-optout" style="scroll-margin-top:84px;">3. 「同意但不參與（不出資）」彈性選項與日後 1.2 倍補加入機制</h4>
-        <p>為降低整合阻力，避免暫無預算或目前不需使用電梯的住戶成為卡關阻力，本案於區權會提供<b>「同意但不參與（不出資）」</b>選項：</p>
+        <h4 id="sec-optout" style="scroll-margin-top:84px;">3. 「同意但不參與（不出資）」彈性選項與時間加權補加入機制</h4>
+        <p>為降低整合阻力，同時<b>防止少數戶搭便車造成先出資住戶負擔失衡</b>，本案於區權會提供<b>「同意但不參與（不出資）」</b>選項，並設定最低參與門檻與時間加權規則：</p>
         <div class="prop-cards-grid">
           <div class="prop-mini-card">
             <div class="k">① 同意建造・不出錢・禁用電梯</div>
             <div class="v">簽署同意書支持建置（計入法定同意戶數與持分門檻），<b>免繳建造自籌款與每月保養電費</b>；透過 RFID 感應磁扣與樓層分層門禁管制，<b>不允許該戶使用電梯</b>。</div>
           </div>
           <div class="prop-mini-card">
-            <div class="k">② 缺額由其餘住戶依原比例分擔</div>
-            <div class="v">未參與戶所缺少的電梯建造自籌金額，由其餘初期參與出資之住戶<b>依原權重比例</b>（2F 10% : 3F 20% : 4F 30% : 5F
-              40%）共同分擔；常態保養與電費亦僅由參與戶均分。</div>
+            <div class="k">② 最低 3 戶出資門檻＋比例分擔</div>
+            <div class="v"><b>2F–5F 至少須有 3 戶以上參與初期出資</b>（至多容許 1 戶不參與），缺額由其餘住戶依原比例（2F 10% : 3F 20% : 4F 30% : 5F
+              40%）共同分擔；若 2 戶以上不參與則暫緩重新協商。</div>
           </div>
           <div class="prop-mini-card">
-            <div class="k">③ 反悔補加入：1.2 倍＋大修追回・依比例退還</div>
-            <div class="v">日後原屋主反悔或新買方欲申請開通使用，須補繳<b>原樓層應分攤自籌金額 × 1.2
-                倍</b>；若期間曾歷經重大修繕，<b>大修費用須依比例一併追回</b>。此補繳金額將全數<b>依初期出資比例退還給一開始加入的住戶</b>。</div>
+            <div class="k">③ 時間加權補加入：1.2 倍起＋每年 +3%</div>
+            <div class="v">採公式 <code>原基準自籌額 × min(1.8, 1.2 + 0.03 × 年數) + 大修追回</code>（第 1 年 1.20 倍、第 5 年 1.35 倍、第 10 年
+              1.50 倍，上限 1.8 倍）；二次開口／門禁施工費另由補加入戶自負，補繳款<b>依初期出資比例退還初期參與戶</b>。</div>
           </div>
         </div>
         <div class="callout-box emerald">
-          <strong>【賣屋增值好處】</strong>選擇「同意但不參與」的住戶，在<b>未來賣房子時依然可以享受整棟具備合法電梯帶來的房價漲幅與買盤優勢</b>；售屋時只需於買賣契約載明，由<b>之後的買方負擔 1.2
-            倍電梯分攤金額（及期間大修追補費）</b>，即可開通磁扣使用電梯並自此參與日常保養分攤。
+          <strong>【賣屋好處與規約／稅務提醒】</strong>不參與戶未來售屋仍可享受合法電梯帶來的房價漲幅，由日後買方依時間加權公式負擔分攤額開通。惟本棟目前無管理組織，須於階段二成立管委會並通過<b>書面管理規約</b>（依《公寓大廈管理條例》第
+          24 條始能拘束繼受買方），並建議諮詢會計師／地政士釐清退還款項之所得或贈與稅務處理。
         </div>
         <table class="prop-table">
           <thead>
@@ -2589,7 +3007,7 @@
               <th>其餘參與戶新權重<br />（依原比例重分配）</th>
               <th>方案 A（自籌 120 萬）<br />其餘戶實際負擔</th>
               <th>方案 B/C（自籌 300 萬）<br />其餘戶實際負擔</th>
-              <th>日後反悔／買方 1.2 倍補繳<br />（依比例退還初期參與戶）</th>
+              <th>日後補繳起跳額（1.2 倍起，每年 +3%）<br />（依比例退還初期參與戶）</th>
             </tr>
           </thead>
           <tbody>
@@ -2598,32 +3016,34 @@
               <td>3F <b>22.2%</b> / 4F <b>33.3%</b> / 5F <b>44.4%</b></td>
               <td>3F 26.7 / 4F 40.0 / 5F 53.3 萬</td>
               <td>3F 66.7 / 4F 100.0 / 5F 133.3 萬</td>
-              <td>方案 A：<b>14.4 萬</b>（退 3F 3.2 / 4F 4.8 / 5F 6.4 萬）<br />方案 B/C：<b>36.0 萬</b>（退 3F 8.0 / 4F 12.0 / 5F
-                16.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費</span></td>
+              <td>方案 A：<b>14.4 萬起</b>（5年 16.2 / 10年 18.0 萬；退 3F:4F:5F = 2:3:4）<br />方案 B/C：<b>36.0 萬起</b>（5年 40.5 / 10年
+                45.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費；無補助為 B/C 之 2 倍</span></td>
             </tr>
             <tr>
               <td><b>3 樓</b> 同意不參與<br /><span style="font-size:11px;color:var(--muted);">原權重 20%</span></td>
               <td>2F <b>12.5%</b> / 4F <b>37.5%</b> / 5F <b>50.0%</b></td>
               <td>2F 15.0 / 4F 45.0 / 5F 60.0 萬</td>
               <td>2F 37.5 / 4F 112.5 / 5F 150.0 萬</td>
-              <td>方案 A：<b>28.8 萬</b>（退 2F 3.6 / 4F 10.8 / 5F 14.4 萬）<br />方案 B/C：<b>72.0 萬</b>（退 2F 9.0 / 4F 27.0 / 5F
-                36.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費</span></td>
+              <td>方案 A：<b>28.8 萬起</b>（5年 32.4 / 10年 36.0 萬；退 2F:4F:5F = 1:3:4）<br />方案 B/C：<b>72.0 萬起</b>（5年 81.0 / 10年
+                90.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費；無補助為 B/C 之 2 倍</span></td>
             </tr>
             <tr>
               <td><b>4 樓</b> 同意不參與<br /><span style="font-size:11px;color:var(--muted);">原權重 30%</span></td>
               <td>2F <b>14.3%</b> / 3F <b>28.6%</b> / 5F <b>57.1%</b></td>
               <td>2F 17.1 / 3F 34.3 / 5F 68.6 萬</td>
               <td>2F 42.9 / 3F 85.7 / 5F 171.4 萬</td>
-              <td>方案 A：<b>43.2 萬</b>（退 2F 6.2 / 3F 12.3 / 5F 24.7 萬）<br />方案 B/C：<b>108.0 萬</b>（退 2F 15.4 / 3F 30.9 / 5F
-                61.7 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費</span></td>
+              <td>方案 A：<b>43.2 萬起</b>（5年 48.6 / 10年 54.0 萬；退 2F:3F:5F = 1:2:4）<br />方案 B/C：<b>108.0 萬起</b>（5年 121.5 /
+                10年 135.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費；無補助為 B/C 之 2 倍</span>
+              </td>
             </tr>
             <tr>
               <td><b>5 樓</b> 同意不參與<br /><span style="font-size:11px;color:var(--muted);">原權重 40%</span></td>
               <td>2F <b>16.7%</b> / 3F <b>33.3%</b> / 4F <b>50.0%</b></td>
               <td>2F 20.0 / 3F 40.0 / 4F 60.0 萬</td>
               <td>2F 50.0 / 3F 100.0 / 4F 150.0 萬</td>
-              <td>方案 A：<b>57.6 萬</b>（退 2F 9.6 / 3F 19.2 / 4F 28.8 萬）<br />方案 B/C：<b>144.0 萬</b>（退 2F 24.0 / 3F 48.0 / 4F
-                72.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費</span></td>
+              <td>方案 A：<b>57.6 萬起</b>（5年 64.8 / 10年 72.0 萬；退 2F:3F:4F = 1:2:3）<br />方案 B/C：<b>144.0 萬起</b>（5年 162.0 /
+                10年 180.0 萬）<br /><span style="font-size:11px;color:var(--muted);">※ 若曾大修須另追補大修費；無補助為 B/C 之 2 倍</span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -2649,12 +3069,15 @@
           </div>
           <div class="stage-card">
             <div class="st-head"><span>階段二：管理組織與出資共識</span><span class="st-time">第 2–4 月</span></div>
-            <p>召開區權會成立管委會或推選負責人（<b>管委會成立後，發起人李哲安可擔任管委會主委，代為處理相關補助申請及後續電梯維護事務</b>），確認各戶選擇<b>「參與出資」或「同意但不參與」</b>、簽署分攤協議、1F
-              睦鄰條件、確認是否納入 B1 一次定案，並於規約明訂<b>日後 1.2 倍補加入＋大修費追回與依比例退還</b>條款。</p>
+            <p>召開區權會成立管委會或推選負責人（<b>管委會成立後，發起人李哲安可擔任管委會主委，代為處理相關補助申請及後續電梯維護事務</b>），確認各戶選擇<b>「參與出資」或「同意但不參與」</b>（2F–5F 至少須
+              3 戶出資）、簽署分攤協議、約定未核准補助前不開工、1F 睦鄰條件、確認是否納入 B1 一次定案，並於書面規約明訂<b>日後 1.2 倍起按年加權（+3%/年，上限 1.8
+                倍）＋大修追回與依比例退還</b>條款。</p>
           </div>
           <div class="stage-card">
             <div class="st-head"><span>階段三：建築師設計與雜照</span><span class="st-time">第 4–8 月</span></div>
-            <p>地下管線探測、結構技師簽證，向建管處申請雜項執照（適用建技規則第 55 條免計容積與免繳車位代金）。</p>
+            <p>地下管線探測、結構技師簽證，向建管處申請雜項執照（適用建技規則第 55 條免計容積；確認頂樓機房高度 ≤ 9 m，既有屋突 <code>20.10 ㎡ ≤ 25 ㎡</code>
+              依法不構成阻礙；本棟使照未登載法定車位，原即無車位代金議題；併檢討法定空地綠化要點）。
+            </p>
           </div>
           <div class="stage-card">
             <div class="st-head"><span>階段四：發包與申請都更補助</span><span class="st-time">第 8–10 月</span></div>
@@ -2666,8 +3089,12 @@
           </div>
           <div class="stage-card">
             <div class="st-head"><span>階段六：竣工安檢與尾款啟用</span><span class="st-time">第 15–18 月</span></div>
-            <p>建管處竣工勘驗、領昇降設備使用許可證、請領補助尾款、簽訂全責月保養合約與磁扣分層門禁管理。</p>
+            <p>建管處竣工勘驗、領昇降設備使用許可證、請領補助尾款、簽訂全責月保養合約與磁扣分層門禁管理（並於 30 日內完成房屋稅籍申報）。</p>
           </div>
+        </div>
+        <div class="callout-box emerald" style="margin-top:12px;">
+          <strong>全棟車位協調原則：</strong>電梯佔用左側原 5 樓停放位置（談判時可保留將 5F 分攤由 40% 微調至 35% 之彈性）；至於右側空間，依「二之一節」前置承諾，<b>維持保留 1
+            樓右側現停放車位與 B1 階梯動線，不改採月租或收費制度</b>，以維鄰里和諧。
         </div>
       </section>
 
@@ -2704,9 +3131,11 @@
                 <b>彈性整合技巧：</b>對暫無預算或目前不需搭電梯的住戶，可提供<b>「同意但不參與（不出資）」</b>選項，該戶同意建造（計入同意戶數與持分）但免出錢且不允許使用，能大幅減少反對阻力、加速跨越法定門檻。
               </p>
               <div class="faq-warn">
-                <b>⚠️ 本棟關鍵持分預警：</b>依臺北地政雲資料，本棟 4 樓土地持分約 <b>16%</b>（推估 2F–5F 各約 16%、合計約 <b>64%</b>；1 樓含獨立產權 B1，持分可能約
-                <b>36%</b>）。若 1 樓不同意且 2F–5F 僅 3 戶同意，雖人數 3/5 (60%) 過半，但持分合計僅約 <b>48%（未過半）</b>！務必爭取 <b>2F–5F 全數 4 戶同意（約
-                  64%）</b>，或 <b>1 樓＋任 2 戶（約 68%，逾 2/3）</b>才能穩過法定門檻（階段一應調閱最新土地第一類謄本確認）。
+                <b>⚠️ 本棟關鍵持分預警（依已核實謄本與實價紀錄修正）：</b>目前已確認土地持分為 <b>2F 170/1000 (17%)、3F 170/1000 (17%)、4F 160/1000
+                  (16%)</b>，三戶合計剛好 <b>500/1000（50.0%，尚未逾半）</b>；<b>1F 與 5F 合佔剩餘 500/1000（50%）</b>（推估約 1F 34%、5F
+                16%，待補謄本確認）。若 1 樓不同意且 2F–5F 僅任 3 戶同意，雖人數 3/5 (60%) 過半，但土地持分合計僅約 <b>49% ～ 50.0%（均未嚴格 &gt;
+                  50%）</b>，送件仍會卡關！務必爭取 <b>2F–5F 全數 4 戶同意（推估約 66%，須靠人數與持分雙過半）</b>，或 <b>1 樓＋任 2 戶（推估約
+                  66%–68%）</b>才能穩過法定門檻（階段一應調閱最新土地及全棟建物謄本確認）。
               </div>
             </div>
           </details>
@@ -2716,12 +3145,12 @@
               <span class="faq-q-left"><span class="faq-cat-tag legal">鄰里整合</span>Q2：1 樓用不到電梯、堅持不同意怎麼辦？</span>
             </summary>
             <div class="faq-ans">
-              1 樓常見顧慮為「採光被遮擋、施工噪音、前院空間被占用、不想出錢」。本案配置已提出補償方案：
+              1 樓是本棟最大單一持分人，本案已於「<b>二之一節</b>」提出五大明確承諾：
               <ul>
-                <li>預設 <b>1 樓免出資（0%）</b>，零出資即可享有前院美化與整棟外溢增值。</li>
-                <li>電梯設於左側原 5 樓車位，<b>完全保留中央 1F 大門、右側 1F 車位與右側通往 B1 外部階梯</b>，不影響 1 樓出入。</li>
-                <li>順勢整理前院鋪面與 1F 外牆管線；若 1 樓有連通 B1 需求，亦可依第四章附錄模型專案納入。</li>
-                <li><b>法規備援</b>：依臺北市最新配套，若因 1 樓既存違建阻礙施工且協調無效，可向建管處申請專案優先拆除；但為施工順利，實務仍以和平睦鄰協商為優先。</li>
+                <li>預設 <b>1 樓免出資（0%）</b>、免付月保養費，零出資共享前院美化與整棟外溢增值。</li>
+                <li><b>正式承諾保留右側 1F 現停車位（維持現況、不改月租）</b>，電梯設於左側原 5 樓車位，並完整保留中央 1F 大門與右側通往 B1 外部階梯。</li>
+                <li>順勢整理前院鋪面與 1F 外牆管線（由參與戶預算吸收）；若 1 樓有連通 B1 需求，亦可依第四章附錄模型專案納入。</li>
+                <li><b>法規備援</b>：依臺北市最新配套，若因 1 樓既存違建阻礙施工且協調無效，可向建管處申請專案優先拆除；但為施工順利，實務仍以「二之一節」和平睦鄰協商為最優先。</li>
               </ul>
             </div>
           </details>
@@ -2732,30 +3161,43 @@
                   class="faq-cat-tag legal">門禁產權</span>Q3：可以選擇「同意建造但不參與（不出錢）」嗎？不能用電梯、以後反悔或賣房子怎麼辦？</span>
             </summary>
             <div class="faq-ans">
-              <b>可以。</b>本案可於區權會開放住戶選擇<b>「同意但不參與（不出資）」</b>，具體權利義務如下：
+              <b>可以（但須符合最低參與戶數門檻）。</b>本案可於區權會開放住戶選擇<b>「同意但不參與（不出資）」</b>，具體權利義務如下：
               <ul>
                 <li><b>初期不出錢、不允許使用</b>：同意建造電梯（計入法定同意與持分），<b>免出建置自籌款與每月保養電費</b>；透過 <b>RFID 感應磁扣與樓層分層門禁管制</b>，不允許該戶搭乘使用電梯。
                 </li>
-                <li><b>缺額由其餘住戶依原比例分擔</b>：缺少的電梯建造金額，由其餘初期參與出資之住戶依原比例（<code>2F 10% : 3F 20% : 4F 30% : 5F 40%</code>）共同分擔。
-                </li>
-                <li><b>售屋可享電梯漲幅好處</b>：即使當初未出錢，未來賣房子時仍因全棟設有合法電梯而<b>可享受電梯帶來的房價漲幅</b>；只需由<b>之後的買方負擔 1.2
-                    倍電梯分攤金額</b>（及期間大修追補費），即可開通磁扣使用。</li>
-                <li><b>日後反悔或買方補加入（1.2 倍＋大修追回）</b>：需補繳<b>原該樓層自籌分攤金額 × 1.2
-                    倍</b>，且若期間有經歷過<b>重大修繕，大修費用須依比例一併追回</b>；此筆款項將<b>依初期出資比例退還給一開始加入的住戶</b>，並自此開始分攤日常保養電費。</li>
+                <li><b>最低初期出資門檻（防搭便車）</b>：<b>2F–5F 至少須有 3 戶以上參與初期出資</b>（至多容許 1
+                  戶不參與），缺額由其餘住戶依原比例（<code>2F 10% : 3F 20% : 4F 30% : 5F 40%</code>）共同分擔；若 2 戶以上不參與則本案暫緩重新協商。</li>
+                <li><b>售屋可享電梯漲幅好處</b>：即使當初未出錢，未來賣房子時仍因全棟設有合法電梯而<b>可享受電梯帶來的房價漲幅</b>；只需於買賣契約與不動產說明書載明，由<b>之後的買方依時間加權公式（1.2
+                    倍起，每年 +3%）負擔分攤金額</b>（及期間大修追補費），即可開通磁扣使用。</li>
+                <li><b>日後反悔或買方補加入（1.2 倍起＋每年 +3%＋大修追回）</b>：須依公式 <code>原基準自籌額 × min(1.8, 1.2 + 0.03 × 經過年數)</code> 補繳（第 1
+                  年內 1.20 倍、第 5 年 1.35 倍、第 10 年 1.50 倍，上限 1.80
+                  倍），若期間歷經<b>重大修繕須依比例一併追回大修費</b>，二次開口／門禁施工費亦由補加入戶自負；補繳款項將<b>依初期出資比例退還給一開始加入的住戶</b>，並自此分攤日常保養電費。</li>
               </ul>
               <div class="faq-warn">
-                <b>防坑重點：</b>務必於階段二區權會規約白紙黑字明訂上述<b>「同意不參與之門禁限制、1.2 倍補繳公式、大修追回及依比例退還初期出資戶」</b>條款，避免日後買賣或反悔產生爭議。
+                <b>防坑與稅務重點：</b>本棟目前無管理組織，務必於階段二成立管委會並經區權會通過書面管理規約（依《公寓大廈管理條例》第 24
+                條始能拘束日後買方），白紙黑字明訂<b>「最低參與戶數、門禁限制、時間加權補繳公式、大修追回及退還方式（含諮詢會計師釐清所得／贈與稅）」</b>，避免日後買賣或反悔產生爭議。
               </div>
             </div>
           </details>
 
           <details class="faq-item" data-cat="legal">
             <summary>
-              <span class="faq-q-left"><span class="faq-cat-tag legal">建蔽法規</span>Q4：老舊公寓裝電梯會違反建蔽率、容積率，或被罰停車位代金嗎？</span>
+              <span class="faq-q-left"><span
+                  class="faq-cat-tag legal">建蔽法規</span>Q4：老舊公寓裝電梯會違反建蔽率、容積率、屋突面積限制，或被罰停車位代金嗎？</span>
             </summary>
             <div class="faq-ans">
-              <b>不會。</b>本棟完全適用《建築技術規則》第 55 條第 2 項：昇降機道面積 <b>≤ 6 ㎡</b>（本案 8 人座僅 <b>4.62 ㎡</b>）、連同昇降機間總面積 <b>≤ 12 ㎡</b>
-              者，<b>免計建蔽率與容積率</b>，且不受鄰棟間隔及前後院退縮限制，頂樓機房亦不計入屋突投影面積。此外，臺北市已修法通過<b>增設電梯占用既有法定停車位免繳代金</b>，原則以<b>雜項執照</b>即可申辦。
+              <b>不會，全部合法。</b>
+              <ol>
+                <li><b>建蔽率與容積率</b>：依《臺北市土地使用分區管制自治條例》（原 77 年規則）第 10 條，住三基本建蔽率雖為 45%，但受限無法依法定容積率建築時<b>得放寬至 50%</b>，本棟原使照
+                  <b>47.81%</b> 完全合法；且本案電梯依《建築技術規則》第 55 條第 2 項（機道 <b>4.62 ㎡ ≤ 6 ㎡</b>、連同機間 <b>≤ 12
+                    ㎡</b>）<b>免計建蔽率與容積率</b>，不受鄰棟間隔及前後院退縮限制。
+                </li>
+                <li><b>屋頂突出物</b>：依同規則第 1 條第 9 款第 1 目，屋突未達 <code>25 ㎡</code> 者<b>得建築 <code>25 ㎡</code></b>，故本棟原核准屋突
+                  <b><code>20.10 ㎡ ≤ 25 ㎡</code></b> 原即完全合法；增設頂樓機房依第 55 條第 2 項<b>不計入屋突投影面積之和</b>（高度放寬至 9 m），不影響申請。
+                </li>
+                <li><b>無停車位代金議題</b>：依 <code>79 使字 0042 號</code>
+                  使照存根，本棟原本即<b>未登載法定停車空間</b>（前院屬共有法定空地，現況停車屬約定使用），原即不涉車位變更或代金問題（階段三併檢討法定空地綠化要點），原則以<b>雜項執照</b>即可申辦。</li>
+              </ol>
             </div>
           </details>
 
@@ -2810,7 +3252,7 @@
             </summary>
             <div class="faq-ans">
               每月常態營運費約 <b>6,500 ～ 8,500 元</b>（含全責保養 5,000–6,500 元/月＋獨立電錶電費、年度安檢與責任險 1,500–2,000 元/月）。若 1 樓未加入，2F–5F 共 4
-              戶均分約 <b>1,625 ～ 2,125 元／戶・月</b>。建議設立<b>社區專用銀行帳戶</b>並每戶每月多提撥 <b>300–500 元大修準備金</b>（或將右側共有車位月租收入撥入專戶折抵），以因應
+              戶均分約 <b>1,625 ～ 2,125 元／戶・月</b>。建議設立<b>社區專用銀行帳戶</b>並每戶每月多提撥 <b>300–500 元大修準備金</b>，以因應
               10–15 年後更換鋼索、主機等大修支出。
             </div>
           </details>
@@ -2840,9 +3282,12 @@
               <span class="faq-q-left"><span class="faq-cat-tag build">房屋稅務</span>Q11：裝了電梯後，房屋稅會暴增嗎？有沒有什麼稅務地雷？</span>
             </summary>
             <div class="faq-ans">
-              <b>不會暴增。</b>臺北市自 2020 年 7 月起已<b>取消 5 層樓以下房屋設有電梯加價 20%</b> 的規定，完工後僅就新增構造面積微幅計入評定現值（合法公寓單戶年增稅額多僅數百至數千元）。
+              <b>不會暴增。</b>依<b>臺北市不動產評價委員會於民國 108 年（2019 年）11 月 25 日審議通過</b>之決議，臺北市自 <b>民國 109 年（2020 年）7 月 1 日</b>
+              起已<b>取消「5 層樓以下房屋設有電梯加價 20%」</b>規定（110 年 5
+              月開徵適用），合法公寓完工後僅就新增構造面積微幅計入評定現值（單戶年增稅額多僅數百至數千元；實際減免要件仍以臺北市稅捐稽徵處最新公告為準）。
               <div class="faq-warn">
-                <b>⚠️ 稅務地雷提醒：</b>依《房屋稅條例》，增建完工可使用之日起 <b>30 日內</b> 須主動向稅捐稽徵處申報稅籍變更；若逾期未報經查獲，除補稅外還可能面臨最高 <b>2 倍罰鍰</b>。
+                <b>⚠️ 稅務地雷提醒：</b>依《房屋稅條例》，增建完工可使用之日起 <b>30 日內</b> 須主動向稅捐稽徵處申報稅籍變更；若逾期未報經查獲，除補稅外還可能面臨最高 <b>2
+                  倍罰鍰</b>（另提醒：<b>違章建築</b>不適用上述取消加價 20% 優惠）。
               </div>
             </div>
           </details>
@@ -2853,7 +3298,7 @@
             </summary>
             <div class="faq-ans">
               法律上<b>不會</b>影響申請都更或危老的資格；但實務上居住舒適度大幅提升後，住戶短期（10–15
-              年內）拆屋重蓋意願通常會降低。建議完工後辦理增建部分產權登記，並於社區規約預先載明未來若遇都更時電梯殘值處理原則，避免日後權利變換分配產生爭議。
+              年內）拆屋重蓋意願通常會降低。此外，依內政部《建物所有權第一次登記法令補充規定》：<b>「雜項執照不得辦理建物所有權第一次登記」</b>，外掛電梯並不會登載為權狀新增坪數；正因如此，建議於<b>階段二區權會書面規約</b>預先載明未來若遇都更時電梯出資殘值補償與分配原則，避免日後權利變換分配產生爭議。
             </div>
           </details>
 
@@ -2870,8 +3315,8 @@
                 <li><b>安全與在地安老</b>：減少上下樓跌倒與搬運受傷風險，讓家中長輩能在熟悉的社區長住。這項價值難以用房價衡量。</li>
               </ol>
               <div class="faq-warn">
-                <b>提醒：</b>若家中目前沒有行動不便或高齡成員，也可以評估補助比例與自己的樓層分攤後再決定；若暫時不想出錢，亦可選擇<b>「同意但不參與（不出資）」</b>讓全棟順利推動，免出資、不使用電梯，未來售屋時依然可享電梯帶來的房價漲幅（由買方負擔
-                1.2 倍分攤額開通）。每戶的需求不同，歡迎在區權會中提出意見討論。
+                <b>提醒：</b>若家中目前沒有行動不便或高齡成員，也可以評估補助比例與自己的樓層分攤後再決定；若暫時不想出錢，亦可選擇<b>「同意但不參與（不出資）」</b>讓全棟順利推動，免出資、不使用電梯，未來售屋時依然可享電梯帶來的房價漲幅（由買方依
+                <b>1.2 倍起跳並按年加權</b>公式負擔分攤額開通）。每戶的需求不同，歡迎在區權會中提出意見討論。
               </div>
             </div>
           </details>
@@ -2881,7 +3326,8 @@
         <div class="pitfall-grid">
           <div class="pitfall-card">
             <div class="pf-title">坑 01｜以為「3 戶過半」就穩過門檻</div>
-            <div class="pf-body">忽略土地持分也須過半；若 1F 含 B1 持分高，2F–5F 僅 3 戶持分可能僅 ~48% 遭退件。<b>對策：</b>階段一先調全棟第一類謄本精算持分。</div>
+            <div class="pf-body">忽略土地持分也須過半；2F 17%+3F 17%+4F 16% 剛好僅 50.0%，1F 不加入且 2F–5F 僅 3 戶同意僅約
+              49%–50.0%（未嚴格逾半）遭退件。<b>對策：</b>階段一先調全棟謄本精算持分。</div>
           </div>
           <div class="pitfall-card">
             <div class="pf-title">坑 02｜未探測地下管線就簽約發包</div>
@@ -2893,7 +3339,7 @@
           </div>
           <div class="pitfall-card">
             <div class="pf-title">坑 04｜忽略補助「先出後補」現金流時間差</div>
-            <div class="pf-body">誤以為政府先撥 480 萬才施工，蓋到一半現金斷鏈停工。<b>對策：</b>善用第一期 50% 撥款並預先安排尾款前過渡周轉金或付款節點。</div>
+            <div class="pf-body">誤以為政府先撥 480 萬才施工，蓋到一半現金斷鏈停工。<b>對策：</b>善用第一期 50% 撥款、預先安排過渡周轉金，並約定未取得補助核准函前不開工。</div>
           </div>
           <div class="pitfall-card">
             <div class="pf-title">坑 05｜沒領雜照先動工或領完使用許可才申請補助</div>
@@ -2909,8 +3355,8 @@
           </div>
           <div class="pitfall-card">
             <div class="pf-title">坑 08｜未明訂「同意不參與戶補加入公式」</div>
-            <div class="pf-body">當初同意但不出錢的鄰居或未來新屋主日後想開通磁扣，引發對立與訴訟。<b>對策：</b>於區權會規約白紙黑字訂定 <b>1.2 倍</b>
-              補繳、<b>大修費用追回</b>及依比例退還初期出資戶條款。</div>
+            <div class="pf-body">當初同意但不出錢的鄰居或未來新屋主日後想開通磁扣，或過半戶搭便車，引發對立與訴訟。<b>對策：</b>區權會通過書面規約（具《公寓條例》第 24
+              條拘束買方效力），明訂<b>最低 3 戶出資門檻</b>、<b>1.2 倍起按年加權（+3%/年，上限 1.8 倍）</b>、<b>大修追回</b>、依比例退還及稅務結算方式。</div>
           </div>
           <div class="pitfall-card">
             <div class="pf-title">坑 09｜忽略交接縫防水保固與鄰損保險</div>
@@ -4169,7 +4615,23 @@
 
     const baseWeights = { 2: 0.10, 3: 0.20, 4: 0.30, 5: 0.40 };
     const floorParticipation = { 2: true, 3: true, 4: true, 5: true };
-    let majorRepairCost = 0;
+    const conservativeGainMin = { 1: 40, 2: 120, 3: 200, 4: 280, 5: 360 }; // 萬元（增值下限）
+    const planSpecs = {
+      C: { rate: 0.50, cap: 300, shortName: '方案 C（50%・上限 300 萬）', title: '適用：方案 C｜一般基本補助（50%・上限 300 萬）', subnote: '⚠️ 尚未確認加碼資格，目前採一般基準保守試算', warn: true },
+      A: { rate: 0.80, cap: 480, shortName: '方案 A（80%・上限 480 萬）', title: '適用：方案 A｜特定對象加碼（80%・上限 480 萬）', subnote: '✓ 須確保 1F–5F 至少 1 位設籍成員符合特定加碼資格', warn: false },
+      B: { rate: 0.60, cap: 300, shortName: '方案 B（60%・上限 300 萬）', title: '適用：方案 B｜拆遮雨棚美化（60%・上限 300 萬）', subnote: '配合拆除前院左側遮雨棚並辦理立面／前院修繕美化', warn: false },
+      none: { rate: 0.00, cap: 0, shortName: '無補助（0%・最壞情境）', title: '無補助｜最壞情境試算（0%・全額自籌）', subnote: '⚠️ 假設未獲補助之最大自籌壓力試算（建議未核准前不開工）', warn: true }
+    };
+    const uiState = {
+      b1Plan: 'off',       // 'off' | 'modelA' | 'modelB'
+      b1Extra: 120,        // 萬元 (100–150)
+      baseCost: 600,       // 萬元 (500–800)
+      subPlan: 'C',        // 'C' | 'A' | 'B' | 'none'
+      optoutYears: 5,      // 經過年數 (0–25)
+      majorRepairCost: 0,  // 萬元
+      quickFloor: 4        // 1..5
+    };
+    let syncingB1 = false;
 
     function isOptOutStop(key) {
       const num = Number(key);
@@ -4254,6 +4716,17 @@
       renderFloorButtons();
       updateCabTarget();
       setMode(state.mode);
+
+      if (!syncingB1) {
+        syncingB1 = true;
+        if (!on) {
+          uiState.b1Plan = 'off';
+        } else if (uiState.b1Plan === 'off') {
+          uiState.b1Plan = 'modelA';
+        }
+        recalcAll();
+        syncingB1 = false;
+      }
 
       const notesCard = document.getElementById('design-notes-card');
       if (on) {
@@ -4354,17 +4827,19 @@
     });
 
     // Tabs & Panel Collapse
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
     const hudPanel = document.getElementById('hud-panel');
     const openBtn = document.getElementById('open-panel-btn');
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-pane').forEach((p) => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+    }
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
     document.getElementById('close-panel-btn').addEventListener('click', () => {
       hudPanel.classList.add('collapsed');
       openBtn.style.display = 'block';
@@ -4374,44 +4849,195 @@
       openBtn.style.display = 'none';
     });
 
-    // Subsidy Calculator Logic (base weights 2F:10% / 3F:20% / 4F:30% / 5F:40%, with opt-out redistribution)
+    // Quick Floor Card & Subsidy / Opt-out Calculator Logic
     const costSlider = document.getElementById('cost-slider');
-    const chkCare = document.getElementById('chk-care');
-    const chkBeautify = document.getElementById('chk-beautify');
+    const b1ExtraSlider = document.getElementById('b1-extra-slider');
+    const b1ExtraWrap = document.getElementById('b1-extra-wrap');
     const majorRepairInput = document.getElementById('major-repair-input');
+    const optoutYearsInput = document.getElementById('optout-years-input');
     const optoutSummaryBox = document.getElementById('optout-summary-box');
     const optoutSummaryHead = document.getElementById('optout-summary-head');
-    const optoutRepairWrap = document.getElementById('optout-repair-wrap');
+    const optoutParamsWrap = document.getElementById('optout-params-wrap');
     const optoutBuyinDetails = document.getElementById('optout-buyin-details');
+    const optoutMultBadge = document.getElementById('optout-mult-badge');
 
-    function recalcSubsidy() {
-      const totalCost = Number(costSlider.value); // 萬元
-      document.getElementById('cost-val-text').textContent = `${totalCost} 萬元`;
-
-      let rate = 0.50, cap = 300, label = '適用：方案 C｜一般基本補助（50%・上限 300 萬）';
-      if (chkCare.checked) {
-        rate = 0.80; cap = 480;
-        label = '適用：方案 A｜特定對象加碼（80%・上限 480 萬）';
-      } else if (chkBeautify.checked) {
-        rate = 0.60; cap = 300;
-        label = '適用：方案 B｜拆遮雨棚美化（60%・上限 300 萬）';
-      }
-      const totalSub = Math.min(totalCost * rate, cap);
-      const totalSelf = Math.max(totalCost - totalSub, 0);
-
-      document.getElementById('sub-plan-label').textContent = label;
-      document.getElementById('sub-amount-text').textContent = `${totalSub.toFixed(1)} 萬`;
-      document.getElementById('self-amount-text').textContent = `${totalSelf.toFixed(1)} 萬`;
+    function computeScenario(planKey, baseCost, b1Plan, b1Extra, participation) {
+      const spec = planSpecs[planKey] || planSpecs.C;
+      const isB1 = b1Plan !== 'off';
+      const effectiveTotal = baseCost + (isB1 ? b1Extra : 0);
+      const totalSub = spec.rate === 0 ? 0 : Math.min(effectiveTotal * spec.rate, spec.cap);
+      const baseSub = spec.rate === 0 ? 0 : Math.min(baseCost * spec.rate, spec.cap);
+      const baseSelf = Math.max(baseCost - baseSub, 0);
+      const incrementalSub = Math.max(totalSub - baseSub, 0);
+      const b1NetExtra = isB1 ? Math.max(b1Extra - incrementalSub, 0) : 0;
+      const totalSelf = isB1 ? (baseSelf + b1NetExtra) : baseSelf;
 
       const floors = [2, 3, 4, 5];
-      const participating = floors.filter((f) => floorParticipation[f]);
-      const optoutFloors = floors.filter((f) => !floorParticipation[f]);
+      const participating = floors.filter((f) => participation[f]);
+      const optoutFloors = floors.filter((f) => !participation[f]);
       const activeWeightSum = participating.reduce((acc, f) => acc + baseWeights[f], 0);
+      const poolFactor = b1Plan === 'modelA' ? 0.90 : 1.00;
+      const poolSelf = baseSelf * poolFactor;
 
-      document.getElementById('w-1f').textContent = '0%';
-      document.getElementById('split-1f').textContent = '0.0 萬';
+      let floor1Cost = 0;
+      let floor1WeightLabel = '0%';
+      if (b1Plan === 'modelA') {
+        floor1Cost = b1NetExtra + baseSelf * 0.10;
+        floor1WeightLabel = 'B1+10%';
+      } else if (b1Plan === 'modelB') {
+        floor1Cost = b1NetExtra;
+        floor1WeightLabel = '實付B1';
+      }
+
+      const amounts = { 1: floor1Cost };
+      const weights = { 1: floor1WeightLabel };
+      const baseAmounts = { 1: floor1Cost };
 
       floors.forEach((f) => {
+        const baseAmt = poolSelf * baseWeights[f];
+        baseAmounts[f] = baseAmt;
+        if (!participation[f] || activeWeightSum === 0) {
+          amounts[f] = 0;
+          weights[f] = 0;
+        } else {
+          weights[f] = (baseWeights[f] / activeWeightSum) * poolFactor;
+          amounts[f] = poolSelf * (baseWeights[f] / activeWeightSum);
+        }
+      });
+
+      return {
+        spec, isB1, effectiveTotal, totalSub, baseSelf, b1NetExtra, totalSelf,
+        poolFactor, poolSelf, participating, optoutFloors, activeWeightSum,
+        amounts, weights, baseAmounts
+      };
+    }
+
+    function updateQuickFloorCard(res) {
+      const f = uiState.quickFloor;
+      document.querySelectorAll('#qf-floor-btns .qf-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.qf) === f);
+      });
+
+      const tagEl = document.getElementById('qf-plan-tag');
+      const b1Tag = uiState.b1Plan === 'off' ? '1F 不加入' : (uiState.b1Plan === 'modelA' ? '1F+B1 模型A' : '1F+B1 模型B');
+      tagEl.textContent = `基準：${res.effectiveTotal} 萬（${b1Tag}）・${res.spec.shortName}`;
+      tagEl.classList.toggle('warn', res.spec.warn);
+
+      const resA = computeScenario('A', uiState.baseCost, uiState.b1Plan, uiState.b1Extra, floorParticipation);
+      const resNone = computeScenario('none', uiState.baseCost, uiState.b1Plan, uiState.b1Extra, floorParticipation);
+
+      const selfValEl = document.getElementById('qf-self-val');
+      const selfSubEl = document.getElementById('qf-self-sub');
+      const maintValEl = document.getElementById('qf-maint-val');
+      const maintSubEl = document.getElementById('qf-maint-sub');
+      const netValEl = document.getElementById('qf-net-val');
+      const netSubEl = document.getElementById('qf-net-sub');
+      const noteEl = document.getElementById('qf-note');
+
+      const totalMaintPayers = res.participating.length + (res.isB1 ? 1 : 0);
+
+      if (f === 1) {
+        if (!res.isB1) {
+          selfValEl.textContent = '0.0 萬';
+          selfSubEl.textContent = '未加入（免出資）';
+          maintValEl.textContent = '0 元';
+          maintSubEl.textContent = '免付保養與電費';
+          netValEl.textContent = '+40~120 萬';
+          netSubEl.textContent = '社區美化外溢效益';
+          noteEl.textContent = '1 樓右側現停車位、中央大門與右側 B1 外部階梯全數保留；若欲連通 B1，可於試算頁切換「1F+B1」模型。';
+        } else {
+          selfValEl.textContent = `${res.amounts[1].toFixed(1)} 萬`;
+          selfSubEl.textContent = `A ${resA.amounts[1].toFixed(1)}萬 / 無補助 ${resNone.amounts[1].toFixed(1)}萬`;
+          const minM = totalMaintPayers > 0 ? Math.round(6500 / totalMaintPayers) : 0;
+          const maxM = totalMaintPayers > 0 ? Math.round(8500 / totalMaintPayers) : 0;
+          maintValEl.textContent = totalMaintPayers > 0 ? `${minM.toLocaleString()}–${maxM.toLocaleString()}` : '—';
+          maintSubEl.textContent = `元/月（${totalMaintPayers} 戶均分，亦可採半價）`;
+          netValEl.textContent = 'B1 專屬直達';
+          netSubEl.textContent = '1F 室內+B1 磁扣獨享';
+          noteEl.textContent = `已連動 B1 下挖增量（${uiState.b1Extra} 萬）；是否下挖 B1 須於階段三申請雜照前一次定案。`;
+        }
+        return;
+      }
+
+      const isPart = floorParticipation[f];
+      const mult = Math.min(1.8, 1.2 + 0.03 * uiState.optoutYears);
+      if (!isPart) {
+        const buyin = res.baseAmounts[f] * mult;
+        selfValEl.textContent = '0.0 萬';
+        selfSubEl.textContent = `不參與（${uiState.optoutYears}年補入 ${buyin.toFixed(1)}萬）`;
+        maintValEl.textContent = '0 元';
+        maintSubEl.textContent = '磁扣管制禁用電梯';
+        netValEl.textContent = `+${conservativeGainMin[f]} 萬`;
+        netSubEl.textContent = '售屋仍享增值（買方開通）';
+        noteEl.textContent = `${f} 樓目前模擬為「同意但不參與」：免出資與月費，日後開通須繳 ${mult.toFixed(2)} 倍（${buyin.toFixed(1)} 萬）＋期間大修分攤。`;
+        return;
+      }
+
+      const amt = res.amounts[f];
+      const minM = totalMaintPayers > 0 ? Math.round(6500 / totalMaintPayers) : 0;
+      const maxM = totalMaintPayers > 0 ? Math.round(8500 / totalMaintPayers) : 0;
+      const net10 = conservativeGainMin[f] - amt - 25.5;
+      const netSign = net10 >= 0 ? '+' : '';
+
+      selfValEl.textContent = `${amt.toFixed(1)} 萬`;
+      selfSubEl.textContent = `A ${resA.amounts[f].toFixed(1)}萬 / 無補助 ${resNone.amounts[f].toFixed(1)}萬`;
+      maintValEl.textContent = totalMaintPayers > 0 ? `${minM.toLocaleString()}–${maxM.toLocaleString()}` : '—';
+      maintSubEl.textContent = `元/月（${totalMaintPayers} 戶均分）`;
+      netValEl.textContent = `${netSign}${net10.toFixed(1)} 萬`;
+      netSubEl.textContent = '增值下限扣自籌與10年費';
+
+      const floorNotes = {
+        2: '2 樓負擔最輕（基準 10%）；保守情境扣 10 年保養費後淨效益仍為正，並大幅省去搬重物與長輩爬梯負擔。',
+        3: '3 樓基準分攤 20%；增設電梯後可吸引三代同堂與換屋買盤，流動性明顯提升。',
+        4: '4 樓基準分攤 30%；採光通風佳、去除爬梯抗性後補漲顯著，且發起人協助統籌行政作業。',
+        5: '5 樓基準分攤 40%（若釋出左側車位可於區權會協商微調至 35%）；為全棟房價漲幅最大受益層。'
+      };
+      noteEl.textContent = floorNotes[f] || '';
+    }
+
+    function recalcAll() {
+      document.getElementById('cost-val-text').textContent = `${uiState.baseCost} 萬元`;
+      b1ExtraWrap.style.display = uiState.b1Plan === 'off' ? 'none' : 'block';
+      document.getElementById('b1-extra-text').textContent = `+${uiState.b1Extra} 萬元`;
+      document.getElementById('b1-total-summary').innerHTML = `總工程費：主體 ${uiState.baseCost} + B1 增量 ${uiState.b1Extra} = <b>${uiState.baseCost + uiState.b1Extra} 萬元</b>`;
+
+      document.querySelectorAll('#b1-plan-btns .seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.b1Plan === uiState.b1Plan);
+      });
+      document.querySelectorAll('[data-plan-card]').forEach((card) => {
+        card.classList.toggle('active', card.dataset.planCard === uiState.subPlan);
+      });
+
+      const res = computeScenario(uiState.subPlan, uiState.baseCost, uiState.b1Plan, uiState.b1Extra, floorParticipation);
+      const hero = document.getElementById('sub-result-hero');
+      hero.classList.toggle('warn-mode', res.spec.warn);
+      document.getElementById('sub-plan-label').textContent = res.spec.title;
+      document.getElementById('sub-plan-subnote').textContent = res.spec.subnote;
+      document.getElementById('sub-amount-text').textContent = `${res.totalSub.toFixed(1)} 萬`;
+      document.getElementById('self-amount-label').textContent = res.isB1 ? '全棟自籌總額（含 B1）' : '全棟自籌總額';
+      document.getElementById('self-amount-text').textContent = `${res.totalSelf.toFixed(1)} 萬`;
+
+      const status1f = document.getElementById('status-1f');
+      const w1f = document.getElementById('w-1f');
+      const s1f = document.getElementById('split-1f');
+      if (uiState.b1Plan === 'off') {
+        status1f.textContent = '預設不參與';
+        w1f.textContent = '0%';
+        s1f.textContent = '0.0 萬';
+      } else if (uiState.b1Plan === 'modelA') {
+        status1f.textContent = 'B1+1F 模型A';
+        w1f.innerHTML = '10%<span class="split-sub">+B1增量</span>';
+        s1f.innerHTML = `${res.amounts[1].toFixed(1)} 萬<span class="split-sub">增量 ${res.b1NetExtra.toFixed(1)}萬</span>`;
+      } else {
+        status1f.textContent = 'B1+1F 模型B';
+        w1f.innerHTML = '實付B1';
+        s1f.innerHTML = `${res.amounts[1].toFixed(1)} 萬<span class="split-sub">2–5F不變</span>`;
+      }
+
+      const mult = Math.min(1.8, 1.2 + 0.03 * uiState.optoutYears);
+      optoutMultBadge.textContent = `(${mult.toFixed(2)} 倍)`;
+
+      [2, 3, 4, 5].forEach((f) => {
         const row = document.getElementById(`row-${f}f`);
         const wCell = document.getElementById(`w-${f}f`);
         const sCell = document.getElementById(`split-${f}f`);
@@ -4429,55 +5055,61 @@
           row.classList.toggle('highlight', f === 4 && isPart);
         }
 
-        const baseAmt = totalSelf * baseWeights[f];
+        const baseAmt = res.baseAmounts[f];
         if (!isPart) {
-          const buyin12 = baseAmt * 1.2;
-          wCell.innerHTML = `0%<span class="split-sub">原 ${(baseWeights[f] * 100).toFixed(0)}%</span>`;
-          sCell.innerHTML = `0.0 萬<span class="split-sub">補入 ${buyin12.toFixed(1)}萬</span>`;
-        } else if (activeWeightSum === 0) {
+          const buyinWeighted = baseAmt * mult;
+          const origPct = (baseWeights[f] * res.poolFactor * 100).toFixed(0);
+          wCell.innerHTML = `0%<span class="split-sub">原 ${origPct}%</span>`;
+          sCell.innerHTML = `0.0 萬<span class="split-sub">${uiState.optoutYears}年補 ${buyinWeighted.toFixed(1)}萬</span>`;
+        } else if (res.activeWeightSum === 0) {
           wCell.textContent = '—';
           sCell.textContent = '—';
         } else {
-          const newW = baseWeights[f] / activeWeightSum;
-          const newAmt = totalSelf * newW;
+          const newAmt = res.amounts[f];
           const delta = newAmt - baseAmt;
-          wCell.textContent = `${(newW * 100).toFixed(1).replace(/\.0$/, '')}%`;
+          wCell.textContent = `${(res.weights[f] * 100).toFixed(1).replace(/\.0$/, '')}%`;
           sCell.innerHTML = delta > 0.05
             ? `${newAmt.toFixed(1)} 萬<span class="split-delta">+${delta.toFixed(1)}萬</span>`
             : `${newAmt.toFixed(1)} 萬`;
         }
       });
 
-      if (optoutFloors.length === 0) {
+      const totalMaintPayers = res.participating.length + (res.isB1 ? 1 : 0);
+      if (res.optoutFloors.length === 0) {
         optoutSummaryBox.className = 'optout-box hint';
-        optoutRepairWrap.style.display = 'none';
-        optoutSummaryHead.innerHTML = '<b>全體（2F–5F）皆參與出資</b>：可點擊上方「參與出資」按鈕模擬單戶或多戶選擇<b>「同意但不參與（不出錢）」</b>後的缺額分攤、<b>1.2 倍補加入＋大修追回</b>及<b>依比例退還</b>金額。';
+        optoutParamsWrap.style.display = 'none';
+        optoutSummaryHead.innerHTML = '<b>全體（2F–5F）皆參與出資</b>：可點擊上方「參與出資」按鈕模擬不參與情境；依防搭便車規約，<b>2F–5F 至少須 3 戶參與出資</b>，補加入採 <b>1.2 倍起＋每年 +3%（上限 1.8 倍）</b>。';
         optoutBuyinDetails.innerHTML = '';
-      } else if (participating.length === 0) {
+      } else if (res.participating.length === 0) {
         optoutSummaryBox.className = 'optout-box error';
-        optoutRepairWrap.style.display = 'none';
-        optoutSummaryHead.innerHTML = '<b>⚠️ 無法成立：</b>至少需保留 1 戶參與出資分攤建造費用，請重新啟用任一樓層參與。';
+        optoutParamsWrap.style.display = 'none';
+        optoutSummaryHead.innerHTML = '<b>⚠️ 無法成立：</b>2F–5F 至少須保留 3 戶參與出資（目前 0 戶），請重新啟用樓層參與。';
         optoutBuyinDetails.innerHTML = '';
       } else {
-        optoutSummaryBox.className = 'optout-box';
-        optoutRepairWrap.style.display = 'flex';
-        const optoutShortfall = optoutFloors.reduce((acc, f) => acc + totalSelf * baseWeights[f], 0);
-        const maintMin = Math.round(6500 / participating.length);
-        const maintMax = Math.round(8500 / participating.length);
-        optoutSummaryHead.innerHTML = `<b>已選擇「同意但不參與」：${optoutFloors.map((f) => `${f}F`).join('、')}</b>（同意建造、不出錢、磁扣管制禁用電梯）。缺額 <b>${optoutShortfall.toFixed(1)} 萬</b> 已依原比例由 ${participating.map((f) => `${f}F`).join('、')} 分擔；常態月保養＋電費由參與 ${participating.length} 戶均分（約 <b>${maintMin.toLocaleString()}–${maintMax.toLocaleString()} 元/戶・月</b>）。`;
+        const belowMin = res.participating.length < 3;
+        optoutSummaryBox.className = belowMin ? 'optout-box error' : 'optout-box';
+        optoutParamsWrap.style.display = 'block';
+        const optoutShortfall = res.optoutFloors.reduce((acc, f) => acc + res.baseAmounts[f], 0);
+        const maintMin = Math.round(6500 / totalMaintPayers);
+        const maintMax = Math.round(8500 / totalMaintPayers);
+        const minWarnHtml = belowMin
+          ? `<div style="margin-bottom:6px;font-weight:800;">⚠️ 低於建議最低成案門檻（2F–5F 至少須 3 戶參與）：僅剩 ${res.participating.length} 戶分攤資金與墊款風險過重，實務建議暫緩並重新協商！</div>`
+          : '';
 
-        const itemsHtml = optoutFloors.map((f) => {
-          const baseAmt = totalSelf * baseWeights[f];
-          const buyin12 = baseAmt * 1.2;
-          const repairRecov = majorRepairCost * baseWeights[f];
-          const buyinTotal = buyin12 + repairRecov;
-          const refundText = participating.map((p) => {
-            const share = buyinTotal * (baseWeights[p] / activeWeightSum);
+        optoutSummaryHead.innerHTML = `${minWarnHtml}<b>已選擇「同意但不參與」：${res.optoutFloors.map((f) => `${f}F`).join('、')}</b>（不出錢、磁扣管制禁用）。缺額 <b>${optoutShortfall.toFixed(1)} 萬</b> 已依原比例由 ${res.participating.map((f) => `${f}F`).join('、')} 分擔；常態月保養＋電費由參與 ${totalMaintPayers} 戶均分（約 <b>${maintMin.toLocaleString()}–${maintMax.toLocaleString()} 元/戶・月</b>）。`;
+
+        const itemsHtml = res.optoutFloors.map((f) => {
+          const baseAmt = res.baseAmounts[f];
+          const buyinTime = baseAmt * mult;
+          const repairRecov = uiState.majorRepairCost * (baseWeights[f] * res.poolFactor);
+          const buyinTotal = buyinTime + repairRecov;
+          const refundText = res.participating.map((p) => {
+            const share = buyinTotal * (baseWeights[p] / res.activeWeightSum);
             return `${p}F <b>${share.toFixed(1)}萬</b>`;
           }).join('・');
           const repairNote = repairRecov > 0
-            ? `（1.2倍 ${buyin12.toFixed(1)}萬＋大修追回 ${repairRecov.toFixed(1)}萬）`
-            : `（含 1.2 倍；若有大修須另追回）`;
+            ? `（${mult.toFixed(2)}倍 ${buyinTime.toFixed(1)}萬＋大修追回 ${repairRecov.toFixed(1)}萬）`
+            : `（${mult.toFixed(2)}倍・${uiState.optoutYears}年；若有大修須另追回）`;
           return `<div class="optout-buyin-item">
             • <b>${f} 樓日後反悔／買方補加入</b>：須繳 <b>${buyinTotal.toFixed(1)} 萬</b> ${repairNote}<br />
             <span style="padding-left:10px;display:inline-block;">↳ 依初期出資比例退還：${refundText}</span>
@@ -4486,16 +5118,82 @@
 
         optoutBuyinDetails.innerHTML = `${itemsHtml}
           <div class="optout-buyin-item" style="color:#065f46;">
-            💡 <b>售屋好處：</b>不參與戶賣屋時仍可享電梯帶來的房價漲幅，由日後買方負擔上述 <b>1.2 倍金額（及大修追回）</b>即可開通使用。
+            💡 <b>規約與稅務提醒：</b>須於區權會通過書面管理規約（《公寓條例》第 24 條）始拘束新買方，並諮詢會計師確認退還款項之稅務處理。
           </div>`;
       }
+
+      updateQuickFloorCard(res);
     }
+
+    // Quick Floor Card bindings
+    const qfCard = document.getElementById('quick-floor-card');
+    const qfToggleBtn = document.getElementById('btn-toggle-quick');
+    qfToggleBtn.addEventListener('click', () => {
+      const collapsed = qfCard.classList.toggle('collapsed');
+      qfToggleBtn.textContent = collapsed ? '展開' : '收合';
+      qfToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    });
+    document.querySelectorAll('#qf-floor-btns .qf-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uiState.quickFloor = Number(btn.dataset.qf);
+        recalcAll();
+      });
+    });
+    document.getElementById('qf-btn-3d').addEventListener('click', () => {
+      setMode('after');
+      state.targetKey = String(uiState.quickFloor);
+      state.autoTour = false;
+      document.getElementById('chk-auto-tour').checked = false;
+      updateCabTarget();
+    });
+    document.getElementById('qf-btn-calc').addEventListener('click', () => {
+      hudPanel.classList.remove('collapsed');
+      openBtn.style.display = 'none';
+      switchTab('tab-subsidy');
+      if (window.innerWidth <= 900) {
+        qfCard.classList.add('collapsed');
+        qfToggleBtn.textContent = '展開';
+        qfToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Tab 3 Calculator bindings
+    document.querySelectorAll('#b1-plan-btns .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uiState.b1Plan = btn.dataset.b1Plan;
+        recalcAll();
+        if (!syncingB1) {
+          syncingB1 = true;
+          setIncludeB1(uiState.b1Plan !== 'off', false);
+          syncingB1 = false;
+        }
+      });
+    });
+
+    b1ExtraSlider.addEventListener('input', () => {
+      uiState.b1Extra = Number(b1ExtraSlider.value);
+      recalcAll();
+    });
+
+    costSlider.addEventListener('input', () => {
+      uiState.baseCost = Number(costSlider.value);
+      recalcAll();
+    });
+
+    document.querySelectorAll('input[name="sub-plan"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (radio.checked) {
+          uiState.subPlan = radio.value;
+          recalcAll();
+        }
+      });
+    });
 
     document.querySelectorAll('.part-toggle').forEach((btn) => {
       btn.addEventListener('click', () => {
         const f = Number(btn.dataset.partFloor);
         floorParticipation[f] = !floorParticipation[f];
-        recalcSubsidy();
+        recalcAll();
         renderFloorButtons();
         updateCabTarget();
       });
@@ -4503,22 +5201,26 @@
 
     document.getElementById('btn-reset-part').addEventListener('click', () => {
       [2, 3, 4, 5].forEach((f) => { floorParticipation[f] = true; });
-      majorRepairCost = 0;
+      uiState.majorRepairCost = 0;
+      uiState.optoutYears = 5;
       majorRepairInput.value = '0';
-      recalcSubsidy();
+      optoutYearsInput.value = '5';
+      recalcAll();
       renderFloorButtons();
       updateCabTarget();
     });
 
-    majorRepairInput.addEventListener('input', () => {
-      const val = Number(majorRepairInput.value);
-      majorRepairCost = Number.isFinite(val) && val > 0 ? val : 0;
-      recalcSubsidy();
+    optoutYearsInput.addEventListener('input', () => {
+      const val = Number(optoutYearsInput.value);
+      uiState.optoutYears = Number.isFinite(val) && val >= 0 ? Math.min(25, val) : 0;
+      recalcAll();
     });
 
-    costSlider.addEventListener('input', recalcSubsidy);
-    chkCare.addEventListener('change', recalcSubsidy);
-    chkBeautify.addEventListener('change', recalcSubsidy);
+    majorRepairInput.addEventListener('input', () => {
+      const val = Number(majorRepairInput.value);
+      uiState.majorRepairCost = Number.isFinite(val) && val > 0 ? val : 0;
+      recalcAll();
+    });
 
     // Proposal Overlay Controls
     const proposalOverlay = document.getElementById('proposal-overlay');
@@ -4527,6 +5229,7 @@
     document.getElementById('open-proposal-top').addEventListener('click', openProposal);
     document.getElementById('open-proposal-side').addEventListener('click', openProposal);
     document.getElementById('open-proposal-tab3').addEventListener('click', openProposal);
+    document.getElementById('qf-btn-prop').addEventListener('click', openProposal);
     document.getElementById('btn-close-proposal').addEventListener('click', closeProposal);
     document.getElementById('btn-print-proposal').addEventListener('click', () => window.print());
     document.getElementById('btn-jump-b1-3d').addEventListener('click', () => {
@@ -4540,12 +5243,7 @@
       closeProposal();
       hudPanel.classList.remove('collapsed');
       openBtn.style.display = 'none';
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tab === 'tab-subsidy');
-      });
-      document.querySelectorAll('.tab-pane').forEach((p) => {
-        p.classList.toggle('active', p.id === 'tab-subsidy');
-      });
+      switchTab('tab-subsidy');
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && proposalOverlay.classList.contains('open')) closeProposal();
@@ -4612,7 +5310,7 @@
     });
     syncFaqToggleAllLabel();
 
-    recalcSubsidy();
+    recalcAll();
     renderFloorButtons();
     updateCabTarget();
     setMode('after');

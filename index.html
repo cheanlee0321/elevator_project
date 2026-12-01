@@ -1389,6 +1389,69 @@
       line-height: 1.6;
     }
 
+    .feedback-cta-btn {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
+      text-decoration: none;
+    }
+
+    .feedback-nav-btn {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: rgba(234, 88, 12, 0.35);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .feedback-nav-btn:hover {
+      background: #ffedd5;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 247, 237, 0.96), rgba(254, 243, 199, 0.72));
+      border: 1px solid rgba(217, 119, 6, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-box-copy {
+      flex: 1 1 320px;
+    }
+
+    .feedback-box-copy .fb-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 5px;
+    }
+
+    .feedback-box-copy .fb-desc {
+      font-size: 12.8px;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    .feedback-box-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .feedback-url-hint {
+      font-size: 11.5px;
+      color: #64748b;
+      word-break: break-all;
+    }
+
     @media print {
 
       body,
@@ -1507,6 +1570,8 @@
         <span>台北市北投區立農街一段33號</span>
         <span class="pill green" id="mode-pill">增設電梯方案</span>
         <button class="proposal-cta-btn" id="open-proposal-top">📄 增建電梯計畫書</button>
+        <a class="proposal-cta-btn feedback-cta-btn" href="https://forms.gle/8otjxSytVsKHKkT99" target="_blank"
+          rel="noopener noreferrer">📝 住戶意見調查</a>
       </div>
       <div class="sub">
         電梯設於法定空地、出入口緊貼窗戶且不阻擋正門樓梯進出
@@ -1816,6 +1881,11 @@
               style="width:100%;justify-content:center;margin-top:10px;padding:8px;">
               📄 開啟完整計畫書（含房價、路線圖與 FAQ）
             </button>
+            <a class="proposal-cta-btn feedback-cta-btn" href="https://forms.gle/8otjxSytVsKHKkT99" target="_blank"
+              rel="noopener noreferrer"
+              style="width:100%;justify-content:center;margin-top:8px;padding:8px;">
+              📝 填寫住戶意見調查（Google 表單）
+            </a>
           </div>
         </div>
       </div>
@@ -1834,8 +1904,11 @@
         <a href="#sec-1f">1 樓另計說明</a>
         <a href="#sec-roadmap">5. 推動路線圖</a>
         <a href="#sec-faq">6. 常見問題 FAQ</a>
+        <a href="#sec-feedback">7. 意見回饋</a>
       </nav>
       <div class="prop-actions">
+        <a class="prop-btn feedback-nav-btn" href="https://forms.gle/8otjxSytVsKHKkT99" target="_blank"
+          rel="noopener noreferrer">📝 填寫意見</a>
         <button class="prop-btn" id="btn-print-proposal">🖨️ 列印 / 存成 PDF</button>
         <button class="prop-btn primary" id="btn-close-proposal">✕ 返回 3D 模型</button>
       </div>
@@ -2168,7 +2241,7 @@
 
       <!-- Section 4 -->
       <section class="prop-sec" id="sec-budget">
-        <h3>四、整棟工程預算與各樓層分攤試算（假設 1 樓同意但不加入）</h3>
+        <h3>四、整棟工程預算與各樓層分攤試算</h3>
         <p>5 層樓 <b>8 人座無障礙外掛式鋼構電梯</b>總工程造價市場行情約 <b>550 萬 ～ 750 萬元</b>（含設計監造雜照 40–60 萬、基礎機坑 90–130 萬、鋼構井道與頂樓機房 160–210
           萬、8 人座無障礙主設備 170–220 萬、機電美化與稅險 70–110 萬）。</p>
         <h4>1. 各樓層自籌分攤試算（1 樓不加入｜負擔比例：2 樓 10%、3 樓 20%、4 樓 30%、5 樓 40%）</h4>
@@ -2846,6 +2919,26 @@
           <div class="pitfall-card">
             <div class="pf-title">坑 10｜完工 30 天內忘記申報房屋稅籍</div>
             <div class="pf-body">漏報增建設備遭稅捐處查獲，除補稅外恐面臨最高 2 倍罰鍰。<b>對策：</b>取得昇降設備使用許可後，立即於 30 日內向北市稅捐處申報。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Resident Feedback -->
+      <section class="prop-sec" id="sec-feedback">
+        <h3>七、住戶意見回饋與意向調查</h3>
+        <div class="feedback-box">
+          <div class="feedback-box-copy">
+            <div class="fb-title">歡迎各樓層住戶直接線上填寫意見或疑問</div>
+            <div class="fb-desc">
+              無論您目前傾向參與出資、採「同意但不參與」、對施工動線與費用分攤有任何疑問，或希望進一步討論細節，都歡迎透過下方 Google 表單提交寶貴意見，我們將彙整作為後續社區溝通與區權會討論之參考。
+            </div>
+          </div>
+          <div class="feedback-box-actions">
+            <a class="proposal-cta-btn feedback-cta-btn" href="https://forms.gle/8otjxSytVsKHKkT99" target="_blank"
+              rel="noopener noreferrer" style="padding:10px 18px;font-size:13.5px;">
+              📝 前往填寫住戶意見表單 ↗
+            </a>
+            <span class="feedback-url-hint">表單連結：https://forms.gle/8otjxSytVsKHKkT99</span>
           </div>
         </div>
       </section>

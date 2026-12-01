@@ -1818,12 +1818,12 @@
           <button type="button" class="qf-btn active" data-qf="4">4F</button>
           <button type="button" class="qf-btn" data-qf="5">5F</button>
         </div>
-        <div class="qf-plan-tag warn" id="qf-plan-tag">基準：主體 600 萬・方案 C（50%・尚未確認加碼）</div>
+        <div class="qf-plan-tag" id="qf-plan-tag">基準：600 萬（1F 不加入）・方案 A（80%・上限 480 萬）</div>
         <div class="qf-metrics">
           <div class="qf-m">
             <div class="k">本戶預估自籌</div>
-            <div class="v" id="qf-self-val">90.0 萬</div>
-            <div class="s" id="qf-self-sub">A 36萬 / 無補助 180萬</div>
+            <div class="v" id="qf-self-val">36.0 萬</div>
+            <div class="s" id="qf-self-sub">B/C 90.0萬 / 無補助 180.0萬</div>
           </div>
           <div class="qf-m">
             <div class="k">預估月維護費</div>
@@ -1832,8 +1832,8 @@
           </div>
           <div class="qf-m">
             <div class="k">保守淨效益</div>
-            <div class="v" id="qf-net-val">+164.5 萬</div>
-            <div class="s" id="qf-net-sub">增值下限扣10年費</div>
+            <div class="v" id="qf-net-val">+218.5 萬</div>
+            <div class="s" id="qf-net-sub">增值下限扣自籌與10年費</div>
           </div>
         </div>
         <div class="qf-note" id="qf-note">
@@ -2085,19 +2085,19 @@
           </div>
 
           <div class="section-card" style="display:flex;flex-direction:column;gap:7px;">
-            <div class="section-title" style="margin-bottom:2px;"><span>政府補助方案選擇（預設採保守基準 C）</span></div>
-            <label class="plan-radio-card active" data-plan-card="C">
-              <input type="radio" name="sub-plan" value="C" checked />
-              <span><strong>方案 C｜一般基本補助（50% / 上限 300 萬）</strong><br />未確認加碼資格或未配合拆遮雨棚時之保守基準。</span>
-            </label>
-            <label class="plan-radio-card" data-plan-card="A">
-              <input type="radio" name="sub-plan" value="A" />
-              <span><strong>方案 A｜特定對象加碼（80% / 上限 480 萬）</strong><br />1F–5F 設籍住戶至少 1 人符合：≥65 歲長者、≤3 歲幼兒、中低收、長照 2
+            <div class="section-title" style="margin-bottom:2px;"><span>政府補助方案選擇（本棟符合方案 A）</span></div>
+            <label class="plan-radio-card active" data-plan-card="A">
+              <input type="radio" name="sub-plan" value="A" checked />
+              <span><strong>方案 A｜特定對象加碼（80% / 上限 480 萬）</strong><br />1F–5F 設籍住戶至少 1 人符合：≥65 歲長者、≤3 歲幼兒（本棟已有）、中低收、長照 2
                 級以上或行動不便身障者。</span>
             </label>
             <label class="plan-radio-card" data-plan-card="B">
               <input type="radio" name="sub-plan" value="B" />
               <span><strong>方案 B｜拆法定空地遮雨棚美化（60% / 上限 300 萬）</strong><br />配合拆除左側車位上方既存綠色遮雨棚並修繕美化。</span>
+            </label>
+            <label class="plan-radio-card" data-plan-card="C">
+              <input type="radio" name="sub-plan" value="C" />
+              <span><strong>方案 C｜一般基本補助（50% / 上限 300 萬）</strong><br />未符合加碼資格或未配合拆遮雨棚時之一般基準。</span>
             </label>
             <label class="plan-radio-card danger" data-plan-card="none">
               <input type="radio" name="sub-plan" value="none" />
@@ -2105,17 +2105,17 @@
             </label>
           </div>
 
-          <div class="result-hero warn-mode" id="sub-result-hero">
-            <div class="plan-name" id="sub-plan-label">適用：方案 C｜一般基本補助（50%・上限 300 萬）</div>
-            <div class="plan-subnote" id="sub-plan-subnote">⚠️ 尚未確認加碼資格，目前採一般基準保守試算</div>
+          <div class="result-hero" id="sub-result-hero">
+            <div class="plan-name" id="sub-plan-label">適用：方案 A｜特定對象加碼（80%・上限 480 萬）</div>
+            <div class="plan-subnote" id="sub-plan-subnote">✓ 本棟已符合資格</div>
             <div class="result-grid">
               <div class="metric-box">
                 <div class="lbl">預估北市府補助</div>
-                <div class="val green" id="sub-amount-text">300.0 萬</div>
+                <div class="val green" id="sub-amount-text">480.0 萬</div>
               </div>
               <div class="metric-box">
                 <div class="lbl" id="self-amount-label">全棟自籌總額</div>
-                <div class="val sky" id="self-amount-text">300.0 萬</div>
+                <div class="val sky" id="self-amount-text">120.0 萬</div>
               </div>
             </div>
           </div>
@@ -2147,28 +2147,28 @@
                   <td><button type="button" class="part-toggle active" data-part-floor="2"
                       aria-pressed="true">參與出資</button></td>
                   <td id="w-2f">10%</td>
-                  <td id="split-2f">30.0 萬</td>
+                  <td id="split-2f">12.0 萬</td>
                 </tr>
                 <tr id="row-3f">
                   <td>3 樓</td>
                   <td><button type="button" class="part-toggle active" data-part-floor="3"
                       aria-pressed="true">參與出資</button></td>
                   <td id="w-3f">20%</td>
-                  <td id="split-3f">60.0 萬</td>
+                  <td id="split-3f">24.0 萬</td>
                 </tr>
                 <tr id="row-4f" class="highlight">
                   <td>4 樓</td>
                   <td><button type="button" class="part-toggle active" data-part-floor="4"
                       aria-pressed="true">參與出資</button></td>
                   <td id="w-4f">30%</td>
-                  <td id="split-4f">90.0 萬</td>
+                  <td id="split-4f">36.0 萬</td>
                 </tr>
                 <tr id="row-5f">
                   <td>5 樓</td>
                   <td><button type="button" class="part-toggle active" data-part-floor="5"
                       aria-pressed="true">參與出資</button></td>
                   <td id="w-5f">40%</td>
-                  <td id="split-5f">120.0 萬</td>
+                  <td id="split-5f">48.0 萬</td>
                 </tr>
               </tbody>
             </table>
@@ -4617,16 +4617,16 @@
     const floorParticipation = { 2: true, 3: true, 4: true, 5: true };
     const conservativeGainMin = { 1: 40, 2: 120, 3: 200, 4: 280, 5: 360 }; // 萬元（增值下限）
     const planSpecs = {
-      C: { rate: 0.50, cap: 300, shortName: '方案 C（50%・上限 300 萬）', title: '適用：方案 C｜一般基本補助（50%・上限 300 萬）', subnote: '⚠️ 尚未確認加碼資格，目前採一般基準保守試算', warn: true },
-      A: { rate: 0.80, cap: 480, shortName: '方案 A（80%・上限 480 萬）', title: '適用：方案 A｜特定對象加碼（80%・上限 480 萬）', subnote: '✓ 須確保 1F–5F 至少 1 位設籍成員符合特定加碼資格', warn: false },
+      A: { rate: 0.80, cap: 480, shortName: '方案 A（80%・上限 480 萬）', title: '適用：方案 A｜特定對象加碼（80%・上限 480 萬）', subnote: '✓ 本棟已符合資格', warn: false },
       B: { rate: 0.60, cap: 300, shortName: '方案 B（60%・上限 300 萬）', title: '適用：方案 B｜拆遮雨棚美化（60%・上限 300 萬）', subnote: '配合拆除前院左側遮雨棚並辦理立面／前院修繕美化', warn: false },
+      C: { rate: 0.50, cap: 300, shortName: '方案 C（50%・上限 300 萬）', title: '適用：方案 C｜一般基本補助（50%・上限 300 萬）', subnote: '一般基準試算（未採用特定對象加碼時之對照基準）', warn: false },
       none: { rate: 0.00, cap: 0, shortName: '無補助（0%・最壞情境）', title: '無補助｜最壞情境試算（0%・全額自籌）', subnote: '⚠️ 假設未獲補助之最大自籌壓力試算（建議未核准前不開工）', warn: true }
     };
     const uiState = {
       b1Plan: 'off',       // 'off' | 'modelA' | 'modelB'
       b1Extra: 120,        // 萬元 (100–150)
       baseCost: 600,       // 萬元 (500–800)
-      subPlan: 'C',        // 'C' | 'A' | 'B' | 'none'
+      subPlan: 'A',        // 'A' | 'B' | 'C' | 'none'
       optoutYears: 5,      // 經過年數 (0–25)
       majorRepairCost: 0,  // 萬元
       quickFloor: 4        // 1..5
@@ -4924,7 +4924,11 @@
       tagEl.classList.toggle('warn', res.spec.warn);
 
       const resA = computeScenario('A', uiState.baseCost, uiState.b1Plan, uiState.b1Extra, floorParticipation);
+      const resC = computeScenario('C', uiState.baseCost, uiState.b1Plan, uiState.b1Extra, floorParticipation);
       const resNone = computeScenario('none', uiState.baseCost, uiState.b1Plan, uiState.b1Extra, floorParticipation);
+      const compareText = (floorNum) => uiState.subPlan === 'A'
+        ? `B/C ${resC.amounts[floorNum].toFixed(1)}萬 / 無補助 ${resNone.amounts[floorNum].toFixed(1)}萬`
+        : `A ${resA.amounts[floorNum].toFixed(1)}萬 / 無補助 ${resNone.amounts[floorNum].toFixed(1)}萬`;
 
       const selfValEl = document.getElementById('qf-self-val');
       const selfSubEl = document.getElementById('qf-self-sub');
@@ -4947,7 +4951,7 @@
           noteEl.textContent = '1 樓右側現停車位、中央大門與右側 B1 外部階梯全數保留；若欲連通 B1，可於試算頁切換「1F+B1」模型。';
         } else {
           selfValEl.textContent = `${res.amounts[1].toFixed(1)} 萬`;
-          selfSubEl.textContent = `A ${resA.amounts[1].toFixed(1)}萬 / 無補助 ${resNone.amounts[1].toFixed(1)}萬`;
+          selfSubEl.textContent = compareText(1);
           const minM = totalMaintPayers > 0 ? Math.round(6500 / totalMaintPayers) : 0;
           const maxM = totalMaintPayers > 0 ? Math.round(8500 / totalMaintPayers) : 0;
           maintValEl.textContent = totalMaintPayers > 0 ? `${minM.toLocaleString()}–${maxM.toLocaleString()}` : '—';
@@ -4980,7 +4984,7 @@
       const netSign = net10 >= 0 ? '+' : '';
 
       selfValEl.textContent = `${amt.toFixed(1)} 萬`;
-      selfSubEl.textContent = `A ${resA.amounts[f].toFixed(1)}萬 / 無補助 ${resNone.amounts[f].toFixed(1)}萬`;
+      selfSubEl.textContent = compareText(f);
       maintValEl.textContent = totalMaintPayers > 0 ? `${minM.toLocaleString()}–${maxM.toLocaleString()}` : '—';
       maintSubEl.textContent = `元/月（${totalMaintPayers} 戶均分）`;
       netValEl.textContent = `${netSign}${net10.toFixed(1)} 萬`;
